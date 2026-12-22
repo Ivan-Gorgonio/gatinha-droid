@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.log
+# Livros e slides: nunca entram no repositório nem na hospedagem
+*.pdf
+*.ppt
+*.pptx
+/conteudo/
+
+# Notas internas do projeto: ficam só neste computador
+HANDOFF.md
+.claude/

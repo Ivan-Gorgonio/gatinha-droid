@@ -1,0 +1,873 @@
+{
+  "formatVersion": 1,
+  "id": "demo-fisiologia",
+  "title": "Demonstração: fisiologia",
+  "version": 1,
+  "demo": true,
+  "sources": [],
+  "propositions": [
+    {
+      "id": "baro",
+      "text": "O reflexo barorreceptor responde em segundos a mudanças da pressão arterial: se ela cai, frequência cardíaca e resistência vascular tendem a subir; se ela sobe, tendem a cair.",
+      "topic": "Fisiologia cardiovascular",
+      "dependsOn": [
+        "pressao"
+      ]
+    },
+    {
+      "id": "pressao",
+      "text": "A pressão arterial média é aproximadamente o débito cardíaco vezes a resistência periférica total, quando a pressão venosa é desprezível.",
+      "topic": "Fisiologia cardiovascular",
+      "dependsOn": []
+    },
+    {
+      "id": "adh",
+      "text": "O ADH aumenta a reabsorção de água no rim. Sua liberação sobe quando o plasma fica mais concentrado ou quando volume e pressão caem bastante.",
+      "topic": "Fisiologia renal",
+      "dependsOn": []
+    },
+    {
+      "id": "co2",
+      "text": "A pressão arterial de CO₂ depende do equilíbrio entre produção e ventilação; mais CO₂ reduz o pH e estimula a ventilação.",
+      "topic": "Fisiologia respiratória",
+      "dependsOn": []
+    }
+  ],
+  "exercises": [
+    {
+      "id": "baro-r1",
+      "targets": [
+        "baro"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "mudança de postura",
+      "statement": "Depois de meia hora deitada, uma pessoa saudável se levanta de repente. Parte do sangue se acumula nas pernas e, por um instante, a pressão arterial cai.\n\nNos segundos seguintes, como ficam estas variáveis em relação a antes de levantar?",
+      "fields": [
+        {
+          "id": "fc",
+          "label": "Frequência cardíaca",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "rvp",
+          "label": "Resistência dos vasos periféricos",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "A pressão caiu, e isso é detectado em segundos.",
+        "A resposta do corpo tende a trazer a pressão de volta.",
+        "O coração acelera e as arteríolas se contraem."
+      ],
+      "hints": [
+        "Releia o que aconteceu primeiro com a pressão.",
+        "Uma variável controlada saiu do normal, e o corpo reage na direção contrária.",
+        "Pense nos sensores de pressão que agem em segundos.",
+        "É o reflexo barorreceptor.",
+        "Menos estiramento nos sensores aumenta a atividade simpática. O que ela faz no coração e nas arteríolas?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "fc": "down"
+          },
+          "kind": "structural",
+          "feedback": "Se o coração desacelerasse, a pressão cairia ainda mais. Para que lado o corpo precisa levá-la?"
+        },
+        {
+          "when": {
+            "rvp": "down"
+          },
+          "kind": "structural",
+          "feedback": "Vasos mais abertos derrubariam ainda mais a pressão. É isso que ajudaria agora?"
+        }
+      ],
+      "solution": "A queda de pressão reduz o estiramento dos barorreceptores. A atividade simpática aumenta e a parassimpática diminui: a frequência cardíaca **sobe** e as arteríolas se contraem, então a resistência **sobe**.",
+      "evidence": []
+    },
+    {
+      "id": "baro-r2",
+      "targets": [
+        "baro"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "estímulo mecânico no sensor",
+      "statement": "Em um exame, uma leve compressão na lateral do pescoço estira a parede de uma artéria na região do seio carotídeo. A pressão arterial estava normal antes.\n\nO que tende a acontecer logo em seguida?",
+      "fields": [
+        {
+          "id": "fc",
+          "label": "Frequência cardíaca",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "pa",
+          "label": "Pressão arterial",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "O estiramento é o sinal que o sensor usa para medir a pressão.",
+        "O sistema nervoso recebe o sinal de pressão alta, mesmo com pressão normal.",
+        "A resposta reduz a frequência e a pressão."
+      ],
+      "hints": [
+        "O que exatamente a compressão fez com a parede da artéria?",
+        "Um sensor foi enganado: ele informa algo que não aconteceu.",
+        "Pense em como o corpo mede a pressão arterial.",
+        "São os barorreceptores, que respondem ao estiramento.",
+        "Mais estiramento é lido como pressão alta. Qual é a resposta a isso?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "fc": "up"
+          },
+          "kind": "structural",
+          "feedback": "A frequência subiria se o sensor indicasse pressão baixa. O estiramento indica o quê?"
+        }
+      ],
+      "solution": "Os barorreceptores medem estiramento. A compressão os estira e simula pressão alta: a atividade parassimpática aumenta e a simpática diminui. A frequência **cai** e a pressão **cai**, embora estivesse normal.",
+      "evidence": []
+    },
+    {
+      "id": "pressao-r1",
+      "targets": [
+        "pressao"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "modelo com uma variável fixa",
+      "statement": "Em um modelo simples da circulação, o coração bombeia sempre 5 L/min. A resistência total dos vasos dobra, e a pressão nas veias é desprezível.\n\nO que acontece com a pressão arterial média?",
+      "fields": [
+        {
+          "id": "pa",
+          "label": "Pressão arterial média",
+          "type": "choice",
+          "options": [
+            {
+              "value": "half",
+              "label": "Cai pela metade"
+            },
+            {
+              "value": "same",
+              "label": "Não muda"
+            },
+            {
+              "value": "double",
+              "label": "Dobra"
+            },
+            {
+              "value": "quad",
+              "label": "Quadruplica"
+            }
+          ],
+          "answer": "double"
+        }
+      ],
+      "reasoningSteps": [
+        "O fluxo ficou fixo.",
+        "Para manter o mesmo fluxo contra o dobro da resistência, é preciso o dobro da pressão."
+      ],
+      "hints": [
+        "Qual grandeza o modelo mantém fixa?",
+        "Três grandezas estão ligadas: fluxo, resistência e pressão.",
+        "Pense na relação entre pressão, débito cardíaco e resistência.",
+        "Pressão média ≈ débito cardíaco × resistência periférica total."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "pa": "quad"
+          },
+          "kind": "execution",
+          "feedback": "A resistência total já é o valor final, sem precisar considerar o raio dos vasos. Refaça a conta."
+        },
+        {
+          "when": {
+            "pa": "same"
+          },
+          "kind": "cue-miss",
+          "feedback": "O fluxo não mudou, mas ficou mais difícil empurrar o sangue. O que precisa compensar?"
+        }
+      ],
+      "solution": "Pressão média ≈ débito cardíaco × resistência. Com débito fixo e resistência dobrada, a pressão **dobra**. No corpo, reflexos impediriam que o débito ficasse fixo; por isso é só um modelo.",
+      "evidence": []
+    },
+    {
+      "id": "pressao-r2",
+      "targets": [
+        "pressao"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "dados numéricos de exercício",
+      "statement": "Durante uma corrida, o débito cardíaco de uma pessoa passa de 5 para 15 L/min. A pressão arterial média sobe de 90 para 108 mmHg.\n\nO que aconteceu com a resistência total dos vasos?",
+      "fields": [
+        {
+          "id": "r",
+          "label": "Resistência em relação ao repouso",
+          "type": "choice",
+          "options": [
+            {
+              "value": "p40",
+              "label": "Caiu para cerca de 40%"
+            },
+            {
+              "value": "p80",
+              "label": "Caiu para cerca de 80%"
+            },
+            {
+              "value": "p120",
+              "label": "Subiu para cerca de 120%"
+            },
+            {
+              "value": "p300",
+              "label": "Subiu para cerca de 300%"
+            }
+          ],
+          "answer": "p40"
+        }
+      ],
+      "reasoningSteps": [
+        "O débito triplicou, mas a pressão subiu só 20%.",
+        "A resistência é a pressão dividida pelo débito.",
+        "1,2 ÷ 3 = 0,4."
+      ],
+      "hints": [
+        "Compare quanto cada número aumentou.",
+        "O fluxo cresceu muito mais que a pressão.",
+        "Pense na relação entre pressão, débito cardíaco e resistência.",
+        "Resistência ≈ pressão média ÷ débito cardíaco.",
+        "Calcule 90 ÷ 5 e 108 ÷ 15 e compare."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "r": "p120"
+          },
+          "kind": "discrimination",
+          "feedback": "120% é a variação da pressão. E o débito, quanto mudou?"
+        },
+        {
+          "when": {
+            "r": "p300"
+          },
+          "kind": "discrimination",
+          "feedback": "300% é a variação do débito. A pergunta é sobre outra grandeza."
+        }
+      ],
+      "solution": "No repouso: 90 ÷ 5 = 18. Na corrida: 108 ÷ 15 = 7,2. Como 7,2 ÷ 18 = 0,4, a resistência caiu para cerca de **40%**. A dilatação dos vasos dos músculos explica a queda.",
+      "evidence": []
+    },
+    {
+      "id": "adh-r1",
+      "targets": [
+        "adh"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "perda de água pelo suor",
+      "statement": "Uma pessoa caminha por horas no calor sem beber nada. O suor leva proporcionalmente mais água do que sal.\n\nComo fica a urina dela, em relação ao normal?",
+      "fields": [
+        {
+          "id": "vol",
+          "label": "Volume de urina",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "conc",
+          "label": "Concentração da urina",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "Perder mais água que sal deixa o plasma mais concentrado.",
+        "O corpo responde retendo água nos rins.",
+        "Sobra pouca urina, e ela sai concentrada."
+      ],
+      "hints": [
+        "O suor levou mais água ou mais sal?",
+        "O plasma ficou mais concentrado, e o corpo tenta corrigir isso.",
+        "Pense nos hormônios que controlam a água nos rins.",
+        "É o hormônio antidiurético (ADH).",
+        "Mais ADH aumenta a reabsorção de água no fim do néfron. O que sobra na urina?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "vol": "down",
+            "conc": "down"
+          },
+          "kind": "execution",
+          "feedback": "Se o rim devolve água ao sangue, o que ficou no túbulo fica mais ou menos concentrado?"
+        },
+        {
+          "when": {
+            "vol": "up"
+          },
+          "kind": "structural",
+          "feedback": "Eliminar mais água agravaria o problema. O que o corpo precisa poupar?"
+        }
+      ],
+      "solution": "O plasma fica mais concentrado, o que estimula a liberação de ADH. Os ductos coletores reabsorvem mais água: a urina fica em **menor** volume e **mais** concentrada.",
+      "evidence": []
+    },
+    {
+      "id": "adh-r2",
+      "targets": [
+        "adh"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "excesso de água",
+      "statement": "Em um experimento, uma pessoa saudável e bem hidratada bebe 1 litro de água pura em poucos minutos.\n\nNa hora seguinte, o que muda?",
+      "fields": [
+        {
+          "id": "horm",
+          "label": "Liberação de ADH",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "vol",
+          "label": "Volume de urina",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "conc",
+          "label": "Concentração da urina",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "A água absorvida dilui um pouco o plasma.",
+        "A diluição reduz o ADH.",
+        "Menos água é reabsorvida, e a urina sai abundante e diluída."
+      ],
+      "hints": [
+        "O que a água pura faz com a concentração do plasma?",
+        "O plasma ficou diluído, e o corpo precisa se livrar de água, não de sal.",
+        "O ajuste ocorre no quanto de água o fim do néfron reabsorve.",
+        "O ADH é liberado conforme a concentração do plasma."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "horm": "up"
+          },
+          "kind": "structural",
+          "feedback": "O ADH faz o rim guardar água. É disso que a pessoa precisa agora?"
+        }
+      ],
+      "solution": "A água dilui o plasma e reduz a liberação de ADH. Os ductos coletores ficam menos permeáveis à água: sai **mais** urina, e **menos** concentrada.",
+      "evidence": []
+    },
+    {
+      "id": "co2-r1",
+      "targets": [
+        "co2"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "respiração acelerada em repouso",
+      "statement": "Sentada e muito ansiosa, uma pessoa saudável respira rápido e fundo por alguns minutos. Seus músculos estão em repouso.\n\nO que muda no sangue arterial?",
+      "fields": [
+        {
+          "id": "pco2",
+          "label": "Pressão de CO₂",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "ph",
+          "label": "pH",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "A produção de CO₂ continua a mesma.",
+        "A eliminação aumentou, então o CO₂ do sangue cai.",
+        "Com menos CO₂ há menos ácido, e o pH sobe."
+      ],
+      "hints": [
+        "A produção de CO₂ mudou?",
+        "Mais CO₂ sai do que é produzido.",
+        "Pense no efeito do CO₂ sobre a acidez do sangue.",
+        "CO₂ + água formam ácido carbônico, que libera H⁺.",
+        "Menos CO₂ desloca a reação no sentido de menos H⁺. O que isso faz com o pH?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "pco2": "down",
+            "ph": "down"
+          },
+          "kind": "execution",
+          "feedback": "O CO₂ está certo. Menos CO₂ deixa mais ou menos H⁺ no sangue? E o pH anda junto com o H⁺ ou ao contrário?"
+        },
+        {
+          "when": {
+            "pco2": "up"
+          },
+          "kind": "structural",
+          "feedback": "Respirar mais leva embora mais ou menos CO₂?"
+        }
+      ],
+      "solution": "A ventilação supera a produção de CO₂, e a pressão de CO₂ **cai**. Menos CO₂ significa menos H⁺, então o pH **sobe**: é a alcalose respiratória.",
+      "evidence": []
+    },
+    {
+      "id": "co2-r2",
+      "targets": [
+        "co2"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "mudança no ar inspirado",
+      "statement": "Em um laboratório, uma pessoa saudável passa a respirar um ar com oxigênio normal, mas com 5% de CO₂.\n\nNos primeiros minutos, o que muda?",
+      "fields": [
+        {
+          "id": "ph",
+          "label": "pH do sangue arterial",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "vent",
+          "label": "Ventilação (ar renovado por minuto)",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "O CO₂ no ar dificulta a eliminação do CO₂ do corpo.",
+        "O CO₂ do sangue sobe e o pH cai.",
+        "Os sensores detectam a mudança e aumentam a ventilação."
+      ],
+      "hints": [
+        "O oxigênio está normal. O que está diferente no ar?",
+        "Ficou mais difícil para o corpo eliminar um gás.",
+        "Pense no que mais estimula a respiração em condições normais.",
+        "A ventilação responde sobretudo ao CO₂ e ao H⁺ associado."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "vent": "same"
+          },
+          "kind": "structural",
+          "feedback": "O oxigênio normal não basta para manter a ventilação igual. Que outro gás o corpo vigia?"
+        },
+        {
+          "when": {
+            "ph": "up"
+          },
+          "kind": "execution",
+          "feedback": "Mais CO₂ no sangue gera mais ou menos ácido?"
+        }
+      ],
+      "solution": "O CO₂ do sangue sobe e o pH **cai**. Os quimiorreceptores detectam a mudança, e a ventilação **sobe**, mesmo com oxigênio normal.",
+      "evidence": []
+    },
+    {
+      "id": "baro-d1",
+      "targets": [
+        "baro",
+        "pressao"
+      ],
+      "mode": "discrimination",
+      "difficulty": 2,
+      "cueClass": "duas causas de queda de pressão",
+      "statement": "**A.** Uma pessoa perde 800 mL de sangue.\n\n**B.** Outra recebe um remédio que dilata as arteríolas.\n\nNos dois casos, a pressão começa a cair. Minutos depois, como estão estas variáveis em relação ao valor de antes?",
+      "fields": [
+        {
+          "id": "fcA",
+          "label": "A: frequência cardíaca",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "rA",
+          "label": "A: resistência dos vasos",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "fcB",
+          "label": "B: frequência cardíaca",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "rB",
+          "label": "B: resistência dos vasos",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "A pressão cai nos dois casos, então o reflexo acelera o coração em ambos.",
+        "Em A, a causa é a perda de volume; a resistência sobe para compensar.",
+        "Em B, a queda da resistência é a própria causa."
+      ],
+      "hints": [
+        "O que mudou primeiro em cada caso?",
+        "Separe a causa da queda da resposta do corpo.",
+        "Uma mesma variável pode ser causa em um caso e compensação no outro.",
+        "O reflexo barorreceptor age nos dois. Mas quem impede os vasos de responder em B?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "rA": "up",
+            "rB": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Em B, volte ao efeito do remédio. A resistência é resposta ou causa da queda?"
+        },
+        {
+          "when": {
+            "fcB": "down"
+          },
+          "kind": "structural",
+          "feedback": "Em B a pressão também caiu. O que o corpo faz com o coração nessa situação?"
+        }
+      ],
+      "solution": "A pressão cai nos dois casos, e o reflexo **acelera** o coração. Em A, a resistência **sobe** como compensação. Em B, ela está **baixa** porque a dilatação é a causa da queda; o reflexo só atenua esse efeito.",
+      "evidence": []
+    },
+    {
+      "id": "baro-d2",
+      "targets": [
+        "baro",
+        "pressao"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "duas causas de aumento de pressão",
+      "statement": "Nos dois casos abaixo, a pressão arterial sobe.\n\n**A.** Um remédio contrai as arteríolas e não age diretamente no coração.\n\n**B.** Um susto ativa o sistema simpático do corpo todo.\n\nO que acontece com a frequência cardíaca em cada caso?",
+      "fields": [
+        {
+          "id": "fcA",
+          "label": "A: frequência cardíaca",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "fcB",
+          "label": "B: frequência cardíaca",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "Em A, a pressão sobe por causa dos vasos, e o coração reage a isso.",
+        "Em B, o mesmo comando que contrai os vasos também acelera o coração.",
+        "A frequência é resposta em A e parte da causa em B."
+      ],
+      "hints": [
+        "O que age diretamente sobre o coração em cada caso?",
+        "Em um caso o coração reage à pressão; no outro ele ajuda a elevá-la.",
+        "Pense em quem corrige a pressão e em quem dá o comando inicial.",
+        "O reflexo barorreceptor domina em A; o comando simpático domina em B."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "fcA": "up",
+            "fcB": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Em A, o remédio não age no coração. O que ele sente quando a pressão sobe?"
+        },
+        {
+          "when": {
+            "fcA": "down",
+            "fcB": "down"
+          },
+          "kind": "discrimination",
+          "feedback": "Em B, o que o sistema simpático faz diretamente no coração?"
+        }
+      ],
+      "solution": "Em A, a pressão alta estira os barorreceptores e a frequência **cai**. Em B, a ativação simpática vem do sistema nervoso central e acelera o coração: a frequência **sobe** junto com a pressão.",
+      "evidence": []
+    },
+    {
+      "id": "adh-d1",
+      "targets": [
+        "adh"
+      ],
+      "mode": "discrimination",
+      "difficulty": 2,
+      "cueClass": "duas causas de urina diluída",
+      "statement": "Duas pessoas eliminam muita urina bem diluída.\n\n**A.** Bebeu água demais em pouco tempo.\n\n**B.** Não consegue produzir ADH e não está bebendo o bastante para repor as perdas.\n\nComo está a concentração do plasma de cada uma, em relação ao normal?",
+      "fields": [
+        {
+          "id": "osmA",
+          "label": "A: concentração do plasma",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "osmB",
+          "label": "B: concentração do plasma",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "A urina é parecida, mas as causas são opostas.",
+        "Em A, há água sobrando, e o rim a elimina.",
+        "Em B, o rim perde água de que o corpo precisava."
+      ],
+      "hints": [
+        "A urina é igual nas duas. O que é diferente no começo da história?",
+        "Em uma, a urina diluída corrige o problema; na outra, ela é o problema.",
+        "Pense em quanta água sobra no corpo em cada caso.",
+        "Em A, o ADH baixo é uma resposta. Em B, é o defeito."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "osmA": "down",
+            "osmB": "down"
+          },
+          "kind": "discrimination",
+          "feedback": "Em B, a pessoa perde muita água e não repõe. O que isso faz com o plasma?"
+        },
+        {
+          "when": {
+            "osmA": "up"
+          },
+          "kind": "structural",
+          "feedback": "Em A, entrou água pura. Isso concentra ou dilui o plasma?"
+        }
+      ],
+      "solution": "Em A, a água em excesso **dilui** o plasma, e o ADH cai como resposta. Em B, a falta de ADH faz o rim perder água, e o plasma fica **mais concentrado**. A mesma urina pode vir de situações opostas.",
+      "evidence": []
+    },
+    {
+      "id": "co2-d1",
+      "targets": [
+        "co2"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "duas causas de ventilação aumentada",
+      "statement": "Duas pessoas saudáveis respiram muito mais do que o normal.\n\n**A.** Está sentada, em uma crise de ansiedade.\n\n**B.** Pedala em ritmo moderado e constante há 10 minutos.\n\nComo está a pressão de CO₂ no sangue **arterial**, em relação ao repouso?",
+      "fields": [
+        {
+          "id": "A",
+          "label": "A: pressão de CO₂ arterial",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "B",
+          "label": "B: pressão de CO₂ arterial",
+          "type": "direction",
+          "answer": "same"
+        }
+      ],
+      "reasoningSteps": [
+        "O CO₂ do sangue depende da produção e da eliminação.",
+        "Em A, só a eliminação aumentou.",
+        "Em B, produção e eliminação aumentaram em proporção parecida."
+      ],
+      "hints": [
+        "Qual das duas está usando muito os músculos?",
+        "Compare quanto CO₂ é produzido com quanto é eliminado.",
+        "O valor arterial depende do equilíbrio entre metabolismo e ventilação.",
+        "No exercício moderado, a ventilação acompanha a produção de CO₂."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "A": "down",
+            "B": "down"
+          },
+          "kind": "discrimination",
+          "feedback": "Em B, a pessoa elimina mais CO₂, mas o que os músculos dela estão fazendo?"
+        },
+        {
+          "when": {
+            "B": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "A produção subiu em B, é verdade. E a ventilação, ficou parada?"
+        }
+      ],
+      "solution": "Em A, a ventilação supera a produção, e o CO₂ **cai**. Em B, a ventilação sobe junto com a produção, e o CO₂ arterial fica **praticamente igual**. No exercício muito intenso isso deixa de valer, e ele tende a cair.",
+      "evidence": []
+    },
+    {
+      "id": "comp-1",
+      "targets": [
+        "baro",
+        "pressao",
+        "adh"
+      ],
+      "mode": "composition",
+      "difficulty": 2,
+      "cueClass": "perda aguda de volume",
+      "statement": "Uma pessoa saudável perde 1 litro de sangue em poucos minutos e ainda não bebeu nem recebeu nada. O sangue perdido tem a mesma concentração do que ficou.\n\nMeia hora depois, em relação ao normal:",
+      "fields": [
+        {
+          "id": "dc",
+          "label": "Débito cardíaco",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "rvp",
+          "label": "Resistência dos vasos",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "osm",
+          "label": "Concentração do plasma",
+          "type": "direction",
+          "answer": "same"
+        },
+        {
+          "id": "adh",
+          "label": "Liberação de ADH",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "vol",
+          "label": "Volume de urina",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "Menos sangue volta ao coração, e o débito cai.",
+        "O reflexo contrai os vasos para sustentar a pressão.",
+        "A concentração do plasma quase não muda.",
+        "Mesmo assim, a queda de volume e pressão estimula o ADH.",
+        "O rim poupa água, e a urina diminui."
+      ],
+      "hints": [
+        "Separe duas coisas: quanto líquido há e quão concentrado ele está.",
+        "O volume caiu, mas a concentração não. O corpo vigia as duas.",
+        "Pense primeiro na pressão, depois no controle da água.",
+        "O reflexo barorreceptor explica os vasos. O ADH também responde a volume e pressão baixos.",
+        "Complete a cadeia: menos volume → menos retorno ao coração → menos débito → resposta dos vasos e do rim."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "adh": "same"
+          },
+          "kind": "discrimination",
+          "feedback": "A concentração não mudou, mas ela é o único sinal que controla esse hormônio?"
+        },
+        {
+          "when": {
+            "osm": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Releia: o que foi perdido era mais diluído, igual ou mais concentrado que o resto?"
+        },
+        {
+          "when": {
+            "dc": "up"
+          },
+          "kind": "structural",
+          "feedback": "O coração acelera, mas quanto sangue chega a ele para ser bombeado?"
+        }
+      ],
+      "solution": "Com menos volume, menos sangue volta ao coração e o débito **cai**, mesmo com a frequência alta. O reflexo **eleva** a resistência. A concentração do plasma fica **igual**, mas a queda de volume e pressão **aumenta** o ADH, e a urina **diminui**.",
+      "evidence": []
+    },
+    {
+      "id": "comp-2",
+      "targets": [
+        "pressao",
+        "co2",
+        "adh"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "exercício prolongado no calor",
+      "statement": "Uma pessoa saudável corre em ritmo moderado e constante há 1 hora, no calor, sem beber nada.\n\nComo estão estas variáveis em relação ao repouso?",
+      "fields": [
+        {
+          "id": "dc",
+          "label": "Débito cardíaco",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "rvp",
+          "label": "Resistência total dos vasos",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "co2",
+          "label": "Pressão de CO₂ no sangue arterial",
+          "type": "direction",
+          "answer": "same"
+        },
+        {
+          "id": "vol",
+          "label": "Volume de urina",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "Os músculos pedem mais fluxo, e o débito sobe.",
+        "Os vasos dos músculos e da pele se dilatam, e a resistência total cai.",
+        "A ventilação acompanha a produção de CO₂.",
+        "O suor concentra o plasma, o ADH sobe e a urina diminui."
+      ],
+      "hints": [
+        "São três sistemas. Resolva um de cada vez.",
+        "Em cada um, pergunte o que aumentou e o que acompanhou esse aumento.",
+        "Use: pressão e fluxo, equilíbrio de CO₂ e controle da água.",
+        "A resistência total depende de quais vasos predominam: os que dilatam ou os que contraem?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "rvp": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Alguns vasos se contraem, sim. Mas o que fazem os dos músculos em atividade e os da pele?"
+        },
+        {
+          "when": {
+            "co2": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Os músculos produzem mais CO₂. O que a respiração faz ao mesmo tempo?"
+        },
+        {
+          "when": {
+            "co2": "down"
+          },
+          "kind": "discrimination",
+          "feedback": "A respiração aumentou, mas a produção de CO₂ ficou parada?"
+        }
+      ],
+      "solution": "O débito **sobe** e a dilatação nos músculos e na pele **reduz** a resistência total. No ritmo moderado, a ventilação acompanha a produção, e o CO₂ arterial fica **praticamente igual**. O suor concentra o plasma, o ADH sobe e a urina **diminui**.",
+      "evidence": []
+    }
+  ]
+}
