@@ -1,4 +1,4 @@
-import { ASSISTED_RETURN_DAYS, DAY, DEMONSTRATION_COUNT, INTERVAL_DAYS, MAX_DIFFICULTY, MAX_STAGE, MIN_DIFFICULTY, MODES } from './constants';
+import { ASSISTED_RETURN_DAYS, DAY, DEMONSTRATION_COUNT, INITIAL_DIFFICULTY, INTERVAL_DAYS, MAX_DIFFICULTY, MAX_STAGE, MIN_DIFFICULTY, MODES } from './constants';
 import { propositionKey, type Attempt, type Mode, type Pack } from './types';
 export interface ModeProgress {
   difficulty: number;
@@ -15,7 +15,7 @@ export interface Progress {
   modes: Record<Mode, ModeProgress>;
 }
 const emptyMode = (): ModeProgress => ({
-  difficulty: MIN_DIFFICULTY,
+  difficulty: INITIAL_DIFFICULTY,
   demonstrated: false,
   cleanExercises: [],
   lastAt: 0

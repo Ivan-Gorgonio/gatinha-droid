@@ -6,9 +6,9 @@ import { mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 describe('pack validator', () => {
-  it('accepts unchanged 14-exercise demo', () => {
+  it('accepts the demo pack', () => {
     const demo = copyDemo();
-    expect(demo.exercises).toHaveLength(14);
+    expect(demo.exercises).toHaveLength(26);
     expect(validatePack(demo)).toEqual([]);
   });
   it.each([null, 42, 'text', [], {}, {
@@ -130,7 +130,7 @@ describe('pack validator', () => {
     const errors = validatePack(p);
     expect(errors.some(e => e.path === 'sources[0].url')).toBe(true);
     expect(errors.some(e => e.path === 'exercises[0].targets')).toBe(true);
-    expect(errors.filter(e => e.path.endsWith('.evidence'))).toHaveLength(14);
+    expect(errors.filter(e => e.path.endsWith('.evidence'))).toHaveLength(copyDemo().exercises.length);
     expect(errors.some(e => e.path.endsWith('.accepted'))).toBe(true);
   });
   it('permits paragraphs and bold as plain text without interpreting HTML', () => {
@@ -176,7 +176,7 @@ describe('source quote checker', () => {
         page: '1',
         quote: 'O fluxo sanguíneo aumenta com a pressão.'
       }]);
-      expect((await checkPack(p, dir)).errors).toHaveLength(14);
+      expect((await checkPack(p, dir)).errors).toHaveLength(copyDemo().exercises.length);
       const d = copyDemo();
       d.exercises = d.exercises.filter(e => e.id !== 'baro-r2');
       d.exercises[0].statement = d.propositions[0].text;

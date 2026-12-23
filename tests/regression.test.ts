@@ -46,3 +46,51 @@ describe('texto para o Claude', () => {
     expect(text).toContain('Pressão arterial média: Dobra');
   });
 });
+describe('variação de dificuldade', () => {
+  const level = (id: string) => pack.exercises.find(e => e.id === id)!.difficulty;
+  it('já na primeira sessão alterna casos difíceis e exercícios mais fáceis', () => {
+    const levels = run('', true).map(level);
+    expect(levels).toHaveLength(10);
+    expect(levels[0]).toBeLessThan(3);
+    expect(levels.filter(l => l === 3).length).toBeGreaterThanOrEqual(4);
+    expect(levels.filter(l => l < 3).length).toBeGreaterThanOrEqual(4);
+  });
+  it('depois de um erro o próximo não é um caso difícil, se houver outro', () => {
+    expect(run('', false).map(level).every(l => l < 3)).toBe(true);
+  });
+  it('mostra todos os casos difíceis antes de repetir algum', () => {
+    const attempts: Attempt[] = [], cases: string[] = [];
+    for (let day = 0; day < 2; day++) {
+      const data = { packs: [pack], attempts, reports: [], settings: { sessionLength: 10, topic: '' } } as unknown as AppData;
+      let s = newSession(`d${day}`, data);
+      for (let i = 0; i < 10; i++) {
+        const now = day * 86_400_000 + i * 60_000 + 1;
+        s = advanceSession(s, attempts, [], now);
+        const e = pack.exercises.find(x => x.id === s.draft!.exerciseId)!;
+        attempts.push(concludeAttempt(`${day}-${i}`, s, e, now, true));
+        s.entries.at(-1)!.outcome = 'clean';
+        if (e.difficulty === 3) cases.push(e.id);
+      }
+    }
+    const total = pack.exercises.filter(e => e.difficulty === 3).length;
+    expect(new Set(cases.slice(0, total)).size).toBe(total);
+  });
+  it('erros de ontem não bloqueiam os casos de hoje', () => {
+    const attempts: Attempt[] = [];
+    const data = { packs: [pack], attempts, reports: [], settings: { sessionLength: 10, topic: '' } } as unknown as AppData;
+    const levels: number[] = [];
+    for (let day = 0; day < 2; day++) {
+      let s = newSession(`d${day}`, data);
+      for (let i = 0; i < 10; i++) {
+        const now = day * 86_400_000 + i * 60_000 + 1;
+        s = advanceSession(s, attempts, [], now);
+        const e = pack.exercises.find(x => x.id === s.draft!.exerciseId)!;
+        const a = concludeAttempt(`${day}-${i}`, s, e, now, day === 1);
+        attempts.push(a);
+        s.entries.at(-1)!.outcome = a.outcome;
+        if (day === 1) levels.push(e.difficulty);
+      }
+    }
+    expect(levels.filter(l => l === 3).length).toBeGreaterThanOrEqual(4);
+  });
+});

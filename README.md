@@ -22,6 +22,8 @@ O build em `dist/` pode ser servido por HTTPS em uma pasta ou subpasta. O servic
 
 Decisões explícitas da v1:
 
+- A sessão alterna: posições pares recebem um exercício de nível 3 (casos), as outras seguem o nível dela. Depois de um erro, o próximo não é difícil. Casos ainda não vistos vêm primeiro.
+- Ideias novas começam no nível 2. Exercícios vistos nos últimos 3 dias ficam para depois quando há alternativa.
 - “Pistas recentes” são as duas últimas tentativas daquela ideia, em qualquer modo.
 - Um erro remove a demonstração do modo; um novo acerto pode restaurá-la com os exercícios distintos já acertados no histórico.
 - O primeiro acerto sem ajuda começa no estágio 0, inclusive depois de tentativas com ajuda. Um reteste após erro não avança na mesma sessão, mesmo que ela seja retomada em outro dia; a data de retorno do erro permanece.

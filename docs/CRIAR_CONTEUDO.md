@@ -29,13 +29,34 @@ Formato do arquivo: [FORMATO_PACOTE.md](FORMATO_PACOTE.md).
 ## Como deve ser um exercício
 - Uma situação que exija perceber qual ideia usar. O enunciado nunca diz o conceito nem o método.
 - Prefira prever consequências ("o que sobe, desce ou não muda?") a pedir definições.
-- Curto: poucas decisões importantes, conta simples, nenhum dado inútil.
+- Nos níveis 1 e 2, curto: poucas decisões importantes, conta simples, nenhum dado inútil.
 - Diga em relação a quê e em que momento ("minutos depois, em relação ao repouso").
   Em fisiologia, a resposta muda com o tempo.
 - Mudar a situação é mudar a pista, não só os números.
 - Variações úteis: dar o resultado e pedir a causa; dois casos quase iguais; tirar uma condição e perguntar o que falha.
 - Em discriminação, o par precisa ter pelo menos uma resposta diferente.
 - Diagnóstico de doença só se o material tratar dela; no ciclo básico, pergunte pelo mecanismo.
+
+## Dificuldade: misture os níveis
+A sessão alterna um exercício no nível dela com um difícil. O pacote precisa ter os três:
+
+| Nível | O que é | Tamanho do enunciado |
+|---|---|---|
+| 1 | Uma ideia, uma decisão. Usado depois de um erro. | até 40 palavras |
+| 2 | Uma ideia em situação menos óbvia, ou dois casos quase iguais. | 25 a 60 palavras |
+| 3 | **Caso clínico**: juntar dados, separar causa de resposta, notar o que engana. | 60 a 130 palavras |
+
+Meta por pacote: cerca de 20% no nível 1, 40% no nível 2 e 40% no nível 3.
+
+Um caso clínico de nível 3 tem:
+- idade, queixa, tempo de evolução, exame físico e exames com valor de referência;
+- 3 a 5 perguntas, com pelo menos uma sobre o **mecanismo** e uma do tipo "e se?" (tratamento, mudança de condição);
+- pelo menos um dado que engana ou que não ajuda a separar as hipóteses;
+- dificuldade que vem do raciocínio, nunca de conta trabalhosa, sigla sem explicação ou doença que o material não cobre.
+
+Confira a coerência dos números (por exemplo, pH, CO₂ e bicarbonato entre si).
+
+Em múltipla escolha, cada opção errada é um engano plausível e a posição da certa varia.
 
 ## Dicas (até 6, uma ideia por dica)
 1. Onde olhar no enunciado.

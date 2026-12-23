@@ -1,4 +1,4 @@
-import { MISS_SKIP_STREAK, MODES, RECENT_CUE_WINDOW, RETEST_GAP, WARMUP_COUNT } from './constants';
+import { CHALLENGE_EVERY, DAY, FRESH_DAYS, MAX_DIFFICULTY, MISS_SKIP_STREAK, MODES, RECENT_CUE_WINDOW, RETEST_GAP, WARMUP_COUNT } from './constants';
 import { deriveProgress, emptyProgress, weakness, wantedMode } from './progress';
 import { propositionKey, type Attempt, type Exercise, type Pack, type Report, type Session } from './types';
 export interface Candidate {
@@ -56,6 +56,18 @@ export function selectNext(s: Session, attempts: Attempt[], reports: Report[], n
   if (rested.length) bank = rested;
   const avoidPrevious = bank.filter(c => propositionKey(c.pack.id, c.exercise.targets[0]) !== last?.primaryKey);
   if (avoidPrevious.length) bank = avoidPrevious;
+  // Hard slot: composition does not wait for recall to be demonstrated here, but an idea she
+  // just missed is not pushed further, and a miss gives her an easier next exercise.
+  // Only this session counts: yesterday's miss must not lock today's cases.
+  const missedNow = (c: Candidate, t: string) => {
+    const p = progress.get(propositionKey(c.pack.id, t))?.last;
+    return p?.outcome === 'missed' && p.sessionId === s.id;
+  };
+  const seenAt = (c: Candidate) => Math.max(-1, ...attempts.filter(t => t.packId === c.pack.id && t.exerciseId === c.exercise.id).map(t => t.at));
+  const justSeen = (c: Candidate) => seenAt(c) >= 0 && now - seenAt(c) < FRESH_DAYS * DAY;
+  const hard = (s.entries.length + 1) % CHALLENGE_EVERY === 0 && last?.outcome !== 'missed'
+    ? bank.filter(c => c.exercise.difficulty === MAX_DIFFICULTY && c.exercise.targets.every(t => !missedNow(c, t)))
+    : [];
   const readyComposition = bank.filter(c => c.exercise.mode !== 'composition' || c.exercise.targets.every(t => progress.get(propositionKey(c.pack.id, t))?.modes.recall.demonstrated));
   if (readyComposition.length) bank = readyComposition;
   const pending = [...pendingRetests(s)].map(([key, v]) => ({
@@ -64,13 +76,19 @@ export function selectNext(s: Session, attempts: Attempt[], reports: Report[], n
     choices: bank.filter(c => propositionKey(c.pack.id, c.exercise.targets[0]) === key && c.exercise.id !== v.exerciseId && c.exercise.cueClass !== v.cueClass)
   })).filter(p => p.choices.length);
   const eligible = pending.filter(p => s.entries.length - p.index - 1 >= RETEST_GAP);
+  const notPending = (c: Candidate) => !pending.some(p => p.key === propositionKey(c.pack.id, c.exercise.targets[0]));
   const other = bank.filter(c => !pending.some(p => p.key === propositionKey(c.pack.id, c.exercise.targets[0])));
   let retestKey: string | undefined;
   if (eligible.length && (s.length - s.entries.length <= pending.length || !other.length)) {
     const p = eligible.sort((a, b) => a.index - b.index || stable(a.key, b.key))[0];
     bank = p.choices;
     retestKey = p.key;
-  } else if (other.length) bank = other;
+  } else if (hard.some(notPending)) {
+    // Oldest first, so every case is seen before any comes back.
+    const free = hard.filter(notPending), oldest = Math.min(...free.map(seenAt));
+    bank = free.filter(c => seenAt(c) === oldest);
+  }
+  else if (other.length) bank = other;
   // Otherwise only pending ideas remain and the gap is not met yet: keep practising them
   // rather than ending the session early.
   const avoid = bank.filter(c => propositionKey(c.pack.id, c.exercise.targets[0]) !== last?.primaryKey);
@@ -79,7 +97,7 @@ export function selectNext(s: Session, attempts: Attempt[], reports: Report[], n
     const recall = bank.filter(c => c.exercise.mode === 'recall');
     if (recall.length) bank = recall;
   }
-  const ranked = bank.flatMap(c => (retestKey ? [c.exercise.targets[0]] : c.exercise.targets).filter(t => !s.topic || c.pack.propositions.find(p => p.id === t)?.topic === s.topic).map(target => ({
+  const ranked = bank.flatMap(c => (retestKey ? [c.exercise.targets[0]] : c.exercise.targets).filter(t => retestKey || !s.topic || c.pack.propositions.find(p => p.id === t)?.topic === s.topic).map(target => ({
     ...c,
     target
   })));
@@ -96,8 +114,7 @@ export function selectNext(s: Session, attempts: Attempt[], reports: Report[], n
       wi = MODES.indexOf(wanted),
       modeRank = (c: Candidate) => c.exercise.mode === wanted ? 0 : MODES.indexOf(c.exercise.mode) < wi ? wi - MODES.indexOf(c.exercise.mode) : 10;
     const recentCues = new Set(attempts.filter(t => t.packId === a.pack.id && t.targets.includes(a.target)).sort((a, b) => b.at - a.at || stable(b.id, a.id)).slice(0, RECENT_CUE_WINDOW).map(t => t.cueClass));
-    const seenAt = (c: Candidate) => Math.max(-1, ...attempts.filter(t => t.packId === c.pack.id && t.exerciseId === c.exercise.id).map(t => t.at));
-    return modeRank(a) - modeRank(b) || Math.abs(a.exercise.difficulty - ap.modes[a.exercise.mode].difficulty) - Math.abs(b.exercise.difficulty - bp.modes[b.exercise.mode].difficulty) || Number(recentCues.has(a.exercise.cueClass)) - Number(recentCues.has(b.exercise.cueClass)) || seenAt(a) - seenAt(b) || stable(a.exercise.id, b.exercise.id);
+    return modeRank(a) - modeRank(b) || Number(justSeen(a)) - Number(justSeen(b)) || Math.abs(a.exercise.difficulty - ap.modes[a.exercise.mode].difficulty) - Math.abs(b.exercise.difficulty - bp.modes[b.exercise.mode].difficulty) || Number(recentCues.has(a.exercise.cueClass)) - Number(recentCues.has(b.exercise.cueClass)) || seenAt(a) - seenAt(b) || stable(a.exercise.id, b.exercise.id);
   });
   if (!ranked.length) return;
   return {

@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "demo-fisiologia",
-  "title": "Demonstração: fisiologia",
-  "version": 1,
+  "title": "Demonstração: fisiologia e casos",
+  "version": 2,
   "demo": true,
   "sources": [],
   "propositions": [
@@ -30,6 +30,20 @@
       "id": "co2",
       "text": "A pressão arterial de CO₂ depende do equilíbrio entre produção e ventilação; mais CO₂ reduz o pH e estimula a ventilação.",
       "topic": "Fisiologia respiratória",
+      "dependsOn": []
+    },
+    {
+      "id": "acido",
+      "text": "Quando o bicarbonato do sangue cai, o pH cai e a ventilação aumenta, o que reduz o CO₂ e corrige o pH em parte. Quando o bicarbonato sobe, ocorre o contrário.",
+      "topic": "Fisiologia respiratória",
+      "dependsOn": [
+        "co2"
+      ]
+    },
+    {
+      "id": "capilar",
+      "text": "O líquido sai mais dos capilares quando a pressão hidrostática dentro deles aumenta ou quando a pressão oncótica do plasma, mantida sobretudo pela albumina, diminui.",
+      "topic": "Fisiologia cardiovascular",
       "dependsOn": []
     }
   ],
@@ -554,7 +568,7 @@
         "pressao"
       ],
       "mode": "discrimination",
-      "difficulty": 3,
+      "difficulty": 2,
       "cueClass": "duas causas de aumento de pressão",
       "statement": "Nos dois casos abaixo, a pressão arterial sobe.\n\n**A.** Um remédio contrai as arteríolas e não age diretamente no coração.\n\n**B.** Um susto ativa o sistema simpático do corpo todo.\n\nO que acontece com a frequência cardíaca em cada caso?",
       "fields": [
@@ -663,7 +677,7 @@
         "co2"
       ],
       "mode": "discrimination",
-      "difficulty": 3,
+      "difficulty": 2,
       "cueClass": "duas causas de ventilação aumentada",
       "statement": "Duas pessoas saudáveis respiram muito mais do que o normal.\n\n**A.** Está sentada, em uma crise de ansiedade.\n\n**B.** Pedala em ritmo moderado e constante há 10 minutos.\n\nComo está a pressão de CO₂ no sangue **arterial**, em relação ao repouso?",
       "fields": [
@@ -802,7 +816,7 @@
         "adh"
       ],
       "mode": "composition",
-      "difficulty": 3,
+      "difficulty": 2,
       "cueClass": "exercício prolongado no calor",
       "statement": "Uma pessoa saudável corre em ritmo moderado e constante há 1 hora, no calor, sem beber nada.\n\nComo estão estas variáveis em relação ao repouso?",
       "fields": [
@@ -867,6 +881,1072 @@
         }
       ],
       "solution": "O débito **sobe** e a dilatação nos músculos e na pele **reduz** a resistência total. No ritmo moderado, a ventilação acompanha a produção, e o CO₂ arterial fica **praticamente igual**. O suor concentra o plasma, o ADH sobe e a urina **diminui**.",
+      "evidence": []
+    },
+    {
+      "id": "acido-r1",
+      "targets": [
+        "acido"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "perda intestinal de bicarbonato",
+      "statement": "Uma pessoa com diarreia intensa perde muito bicarbonato pelas fezes. Seus pulmões são saudáveis.\n\nO que se espera no sangue arterial e na respiração?",
+      "fields": [
+        {
+          "id": "ph",
+          "label": "pH do sangue",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "vent",
+          "label": "Ventilação",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "pco2",
+          "label": "Pressão de CO₂",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "O bicarbonato neutraliza ácido; com menos dele, o pH cai.",
+        "A acidez estimula a respiração.",
+        "Respirar mais elimina CO₂ e atenua a queda do pH."
+      ],
+      "hints": [
+        "O que o bicarbonato faz com o ácido do sangue?",
+        "Uma substância que protege contra a acidez foi perdida.",
+        "Pense em como os pulmões ajudam a corrigir o pH.",
+        "É uma compensação respiratória: o pulmão ajusta o CO₂."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "vent": "down"
+          },
+          "kind": "structural",
+          "feedback": "Respirar menos acumularia CO₂. Isso ajudaria ou pioraria a acidez?"
+        },
+        {
+          "when": {
+            "pco2": "up"
+          },
+          "kind": "execution",
+          "feedback": "Se a ventilação aumenta, o que acontece com o CO₂ eliminado?"
+        }
+      ],
+      "solution": "A perda de bicarbonato **reduz** o pH. A acidez estimula os quimiorreceptores, a ventilação **sobe** e a pressão de CO₂ **cai**. Isso atenua a acidose, mas em geral não normaliza o pH.",
+      "evidence": []
+    },
+    {
+      "id": "acido-r2",
+      "targets": [
+        "acido"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "perda gástrica de ácido",
+      "statement": "Há dois dias, uma pessoa vomita repetidamente e perde grande quantidade de ácido do estômago.\n\nO que se espera no sangue e na respiração?",
+      "fields": [
+        {
+          "id": "hco3",
+          "label": "Bicarbonato no sangue",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "ph",
+          "label": "pH do sangue",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "vent",
+          "label": "Ventilação",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "Ao produzir ácido, o estômago devolve bicarbonato ao sangue.",
+        "Com o ácido perdido, esse bicarbonato sobra, e o pH sobe.",
+        "A respiração diminui um pouco e retém CO₂."
+      ],
+      "hints": [
+        "O que foi perdido é ácido ou base?",
+        "Para cada ácido lançado no estômago, algo vai para o sangue.",
+        "Pense no sentido em que o pulmão pode compensar.",
+        "A compensação de um pH alto é reter CO₂."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "vent": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Respirar mais eliminaria CO₂. O pH, que já está alto, iria para onde?"
+        },
+        {
+          "when": {
+            "ph": "down"
+          },
+          "kind": "structural",
+          "feedback": "Quem perde ácido fica com mais ou menos ácido?"
+        }
+      ],
+      "solution": "A perda de ácido faz sobrar bicarbonato: ele **sobe**, e o pH **sobe**. A ventilação tende a **cair**, retendo CO₂. Essa compensação é limitada, porque respirar muito menos reduziria o oxigênio.",
+      "evidence": []
+    },
+    {
+      "id": "capilar-r1",
+      "targets": [
+        "capilar"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "efeito da gravidade",
+      "statement": "Uma pessoa saudável fica três horas em pé, quase sem mexer as pernas. No fim, os sapatos estão apertados.\n\nO que aconteceu nos pés?",
+      "fields": [
+        {
+          "id": "ph",
+          "label": "Pressão dentro dos capilares",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "saida",
+          "label": "Saída de líquido dos capilares para o tecido",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "Sem o movimento das pernas, o sangue se acumula nas veias.",
+        "A pressão nos capilares dos pés aumenta.",
+        "Mais líquido sai para o tecido, e o pé incha."
+      ],
+      "hints": [
+        "O que os músculos da perna fariam se ela caminhasse?",
+        "O sangue desce com facilidade, mas demora a voltar.",
+        "Pense nas forças que empurram e puxam líquido pela parede do capilar.",
+        "A força que mudou foi a pressão hidrostática."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "ph": "down"
+          },
+          "kind": "structural",
+          "feedback": "O sangue se acumula abaixo do coração. Isso aumenta ou diminui a pressão ali?"
+        }
+      ],
+      "solution": "Sem a bomba muscular, a pressão venosa nos pés aumenta e se transmite aos capilares. A pressão hidrostática **sobe**, e **mais** líquido sai para o tecido.",
+      "evidence": []
+    },
+    {
+      "id": "capilar-r2",
+      "targets": [
+        "capilar"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "falta de proteína no plasma",
+      "statement": "Uma criança com desnutrição grave tem muito pouca albumina no sangue. A pressão nas veias é normal, mas as pernas estão inchadas.\n\nO que explica o inchaço?",
+      "fields": [
+        {
+          "id": "onc",
+          "label": "Força que segura água no plasma",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "saida",
+          "label": "Saída de líquido dos capilares para o tecido",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "A albumina ajuda a segurar água dentro dos vasos.",
+        "Com pouca albumina, essa força diminui.",
+        "O líquido sai mais e fica no tecido."
+      ],
+      "hints": [
+        "Qual exame está alterado e qual está normal?",
+        "O problema não é sangue acumulado, e sim algo que falta no plasma.",
+        "Pense nas duas forças opostas na parede do capilar.",
+        "A força que mudou foi a pressão oncótica."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "onc": "up"
+          },
+          "kind": "structural",
+          "feedback": "A albumina atrai água para o plasma. E quando há pouca?"
+        }
+      ],
+      "solution": "Pouca albumina **reduz** a pressão oncótica do plasma. A pressão hidrostática passa a predominar, e **mais** líquido sai para o tecido.",
+      "evidence": []
+    },
+    {
+      "id": "caso-1",
+      "targets": [
+        "baro",
+        "adh"
+      ],
+      "mode": "composition",
+      "difficulty": 2,
+      "cueClass": "caso: tontura ao levantar",
+      "statement": "**Mulher, 68 anos.** Há três dias tem diarreia e vômitos e quase não consegue beber água. Hoje sentiu tontura ao se levantar da cama.\n\n**Exame:** boca seca, urina escassa e escura.\n\n**Deitada:** pressão 118/76 mmHg, frequência cardíaca 88/min.\n\n**Em pé:** pressão 92/60 mmHg, frequência cardíaca 116/min.",
+      "fields": [
+        {
+          "id": "ret",
+          "label": "Ao levantar: sangue que volta ao coração",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "fc",
+          "label": "Por que a frequência subiu tanto?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "k",
+              "label": "O ADH age no coração e o acelera"
+            },
+            {
+              "value": "osm",
+              "label": "O plasma concentrado acelera o coração diretamente"
+            },
+            {
+              "value": "baro",
+              "label": "Os sensores de pressão foram menos estirados"
+            },
+            {
+              "value": "ret",
+              "label": "Mais sangue chegou ao coração e o estirou"
+            }
+          ],
+          "answer": "baro"
+        },
+        {
+          "id": "adh",
+          "label": "Liberação de ADH, em relação ao normal",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "soro",
+          "label": "Após 1 L de soro na veia: o salto da frequência ao levantar",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "Ela perdeu líquido e tem pouco volume circulante.",
+        "Em pé, o sangue desce para as pernas e o retorno ao coração cai.",
+        "A pressão cai, e o reflexo acelera o coração.",
+        "O pouco volume e o plasma concentrado estimulam o ADH; a urina escassa combina com isso.",
+        "Repor volume reduz a queda da pressão e, com ela, o reflexo."
+      ],
+      "hints": [
+        "Compare as duas medidas. O que mudou além da posição?",
+        "Há pouco líquido nos vasos, e a gravidade revela isso.",
+        "Separe a resposta rápida, em segundos, da resposta lenta, pelo rim.",
+        "A rápida é o reflexo barorreceptor; a lenta inclui o ADH."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "fc": "ret"
+          },
+          "kind": "structural",
+          "feedback": "Em pé, o coração dela recebe mais ou menos sangue?"
+        },
+        {
+          "when": {
+            "fc": "osm"
+          },
+          "kind": "discrimination",
+          "feedback": "O plasma não mudou nos segundos em que ela se levantou. O que mudou?"
+        },
+        {
+          "when": {
+            "soro": "up"
+          },
+          "kind": "execution",
+          "feedback": "Com mais volume, a pressão cairá mais ou menos ao levantar?"
+        }
+      ],
+      "solution": "Ela tem pouco volume circulante. Em pé, o retorno venoso **cai**, a pressão cai e os barorreceptores são menos estirados, o que acelera o coração. O ADH está **alto**, por volume baixo e plasma concentrado. Com soro, a pressão cai menos ao levantar, e o salto da frequência **diminui**.",
+      "evidence": []
+    },
+    {
+      "id": "caso-2",
+      "targets": [
+        "pressao",
+        "baro"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "caso: dois choques",
+      "statement": "Dois pacientes chegam ao pronto-socorro com pressão baixa e coração acelerado.\n\n**A.** Homem, 24 anos, acidente de moto, dor abdominal forte. Pressão 84/52 mmHg, frequência 132/min. Pele **fria e pálida**; a cor demora 5 segundos para voltar após apertar o dedo.\n\n**B.** Mulher, 71 anos, febre de 39,4 °C e infecção urinária há quatro dias. Pressão 84/40 mmHg, frequência 128/min. Pele **quente e avermelhada**; a cor volta em 1 segundo.",
+      "fields": [
+        {
+          "id": "rA",
+          "label": "A: resistência dos vasos",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "rB",
+          "label": "B: resistência dos vasos",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "dcA",
+          "label": "A: débito cardíaco",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "sep",
+          "label": "Qual dado mais ajuda a separar os dois mecanismos?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "pas",
+              "label": "A pressão sistólica"
+            },
+            {
+              "value": "pele",
+              "label": "A temperatura e a cor da pele"
+            },
+            {
+              "value": "id",
+              "label": "A idade"
+            },
+            {
+              "value": "fc",
+              "label": "A frequência cardíaca"
+            }
+          ],
+          "answer": "pele"
+        },
+        {
+          "id": "medB",
+          "label": "Em B, o que derrubou a pressão no início?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "vol",
+              "label": "Perda de sangue"
+            },
+            {
+              "value": "vaso",
+              "label": "Dilatação dos vasos"
+            },
+            {
+              "value": "contr",
+              "label": "Contração excessiva das arteríolas"
+            },
+            {
+              "value": "fc",
+              "label": "Frequência cardíaca alta"
+            }
+          ],
+          "answer": "vaso"
+        }
+      ],
+      "reasoningSteps": [
+        "Pressão depende do débito e da resistência.",
+        "Em A, a pele fria sugere vasos contraídos: a resistência subiu para compensar um débito baixo.",
+        "Em B, a pele quente sugere vasos abertos: a resistência baixa é a causa.",
+        "A frequência alta aparece nos dois, então não separa."
+      ],
+      "hints": [
+        "A pressão e a frequência são parecidas. O que é realmente diferente?",
+        "A pele mostra se há pouco ou muito sangue passando pelos vasos periféricos.",
+        "Pressão baixa pode vir de duas grandezas. Qual falhou em cada um?",
+        "Pressão ≈ débito × resistência. Em A caiu o débito; em B, a resistência.",
+        "Em A, o reflexo consegue contrair os vasos. Em B, a infecção os mantém abertos."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "rB": "up"
+          },
+          "kind": "discrimination",
+          "feedback": "Se os vasos de B estivessem contraídos, como estaria a pele?"
+        },
+        {
+          "when": {
+            "sep": "fc"
+          },
+          "kind": "discrimination",
+          "feedback": "Compare os números da frequência nos dois. Eles são diferentes o bastante?"
+        },
+        {
+          "when": {
+            "dcA": "up"
+          },
+          "kind": "structural",
+          "feedback": "O coração bate rápido, mas quanto sangue há para encher cada batida?"
+        }
+      ],
+      "solution": "Em A, o quadro sugere sangramento interno: o débito **cai**, e o reflexo **contrai** os vasos, deixando a pele fria. Em B, sugere infecção generalizada: mediadores inflamatórios **dilatam** os vasos, e a pele fica quente. A mesma pressão baixa vem de mecanismos opostos. Em fases avançadas, B também pode ficar com a pele fria.",
+      "evidence": []
+    },
+    {
+      "id": "caso-3",
+      "targets": [
+        "acido",
+        "co2"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "caso: respiração profunda",
+      "statement": "**Homem, 19 anos.** Há duas semanas tem muita sede, urina muito e perdeu 6 kg. Hoje está sonolento e respira **rápido e fundo**. A ausculta dos pulmões é normal.\n\n**Exames:** glicose 480 mg/dL (normal em jejum: até 99); pH arterial 7,15 (normal: 7,35 a 7,45); pressão de CO₂ 18 mmHg (normal: 35 a 45); bicarbonato 6 mEq/L (normal: 22 a 26).",
+      "fields": [
+        {
+          "id": "prim",
+          "label": "Qual alteração começou o problema do pH?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "vom",
+              "label": "Perda de ácido do estômago"
+            },
+            {
+              "value": "hipo",
+              "label": "Respiração insuficiente, que reteve CO₂"
+            },
+            {
+              "value": "hco3",
+              "label": "Acúmulo de ácidos, que consumiu o bicarbonato"
+            },
+            {
+              "value": "hiper",
+              "label": "Respiração excessiva, que eliminou CO₂"
+            }
+          ],
+          "answer": "hco3"
+        },
+        {
+          "id": "resp",
+          "label": "A respiração rápida e funda é:",
+          "type": "choice",
+          "options": [
+            {
+              "value": "pulm",
+              "label": "Sinal de doença no pulmão"
+            },
+            {
+              "value": "comp",
+              "label": "Uma compensação da acidez"
+            },
+            {
+              "value": "causa",
+              "label": "A causa da acidez"
+            },
+            {
+              "value": "ans",
+              "label": "Efeito direto da glicose nos pulmões"
+            }
+          ],
+          "answer": "comp"
+        },
+        {
+          "id": "vol",
+          "label": "Volume de líquido no corpo, em relação ao normal",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "sed",
+          "label": "Se um sedativo levasse o CO₂ a 40 mmHg, o pH ficaria",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "O pH está baixo: há acidose.",
+        "CO₂ baixo elevaria o pH, então ele não é a causa.",
+        "O bicarbonato muito baixo explica a acidose.",
+        "A respiração elimina CO₂ para limitar a queda do pH.",
+        "A glicose alta leva água para a urina, e o corpo perde líquido."
+      ],
+      "hints": [
+        "O CO₂ está baixo. Isso, sozinho, faria o pH subir ou cair?",
+        "Um exame explica o pH; o outro tenta corrigi-lo.",
+        "Pergunte de cada alteração: é causa ou compensação?",
+        "É uma acidose metabólica com compensação respiratória.",
+        "Para a última pergunta, imagine retirar essa compensação."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "prim": "hiper"
+          },
+          "kind": "discrimination",
+          "feedback": "Eliminar CO₂ demais deixaria o pH alto. O dele está como?"
+        },
+        {
+          "when": {
+            "prim": "hipo"
+          },
+          "kind": "execution",
+          "feedback": "Confira o CO₂ no exame: ele está retido?"
+        },
+        {
+          "when": {
+            "sed": "up"
+          },
+          "kind": "execution",
+          "feedback": "O CO₂ passaria de 18 para 40. Isso gera mais ou menos ácido?"
+        }
+      ],
+      "solution": "O quadro sugere cetoacidose diabética. Os cetoácidos consomem o bicarbonato e o pH cai: é uma acidose **metabólica**. O CO₂ baixo é **compensação**. A glicose na urina arrasta água e **reduz** o volume corporal. Sem a respiração acelerada, o CO₂ subiria e o pH **cairia** ainda mais.",
+      "evidence": []
+    },
+    {
+      "id": "caso-4",
+      "targets": [
+        "co2",
+        "acido"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "caso: respiração lenta",
+      "statement": "**Mulher, 35 anos,** encontrada desacordada ao lado de comprimidos de um analgésico opioide. Respira 6 vezes por minuto, com pouca profundidade. As pupilas estão muito pequenas.\n\n**Exames:** pH arterial 7,17 (normal: 7,35 a 7,45); pressão de CO₂ 80 mmHg (normal: 35 a 45); bicarbonato 28 mEq/L (normal: 22 a 26).",
+      "fields": [
+        {
+          "id": "prim",
+          "label": "O que baixou o pH?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "lact",
+              "label": "Excesso de bicarbonato"
+            },
+            {
+              "value": "hiper",
+              "label": "Eliminação excessiva de CO₂"
+            },
+            {
+              "value": "co2",
+              "label": "Retenção de CO₂ por ventilação insuficiente"
+            },
+            {
+              "value": "hco3",
+              "label": "Perda de bicarbonato"
+            }
+          ],
+          "answer": "co2"
+        },
+        {
+          "id": "drive",
+          "label": "CO₂ alto costuma estimular a respiração. Por que não ocorreu aqui?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "sens",
+              "label": "CO₂ só age quando o oxigênio está normal"
+            },
+            {
+              "value": "ph",
+              "label": "O pH baixo inibe a respiração"
+            },
+            {
+              "value": "hco3",
+              "label": "O bicarbonato bloqueou os músculos respiratórios"
+            },
+            {
+              "value": "centro",
+              "label": "O remédio deprimiu os centros que comandam a respiração"
+            }
+          ],
+          "answer": "centro"
+        },
+        {
+          "id": "co2dep",
+          "label": "Após um antídoto que bloqueia o opioide: pressão de CO₂",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "phdep",
+          "label": "Após o antídoto: pH",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "O pH está baixo e o CO₂ está muito alto: o CO₂ explica a acidose.",
+        "O bicarbonato está um pouco alto, então não é a causa.",
+        "O opioide reduz a resposta dos centros respiratórios ao CO₂.",
+        "Com o antídoto, a ventilação aumenta, o CO₂ cai e o pH sobe."
+      ],
+      "hints": [
+        "Qual dos dois exames, CO₂ ou bicarbonato, combina com um pH baixo?",
+        "A respiração aqui é a origem do problema, não a resposta.",
+        "Siga o caminho: sensor, centro de comando, músculo. Onde ele falhou?",
+        "É uma acidose respiratória. O estímulo existe, mas o comando está deprimido."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "prim": "hco3"
+          },
+          "kind": "execution",
+          "feedback": "Confira o bicarbonato: ele está abaixo do normal?"
+        },
+        {
+          "when": {
+            "drive": "ph"
+          },
+          "kind": "structural",
+          "feedback": "Em uma pessoa saudável, um pH baixo faz respirar mais ou menos?"
+        }
+      ],
+      "solution": "A ventilação insuficiente retém CO₂ e baixa o pH: é uma acidose **respiratória**. O bicarbonato pouco elevado é o ajuste inicial. O opioide deprime os centros respiratórios, que deixam de responder ao CO₂. Com o antídoto, a ventilação volta, o CO₂ **cai** e o pH **sobe**.",
+      "evidence": []
+    },
+    {
+      "id": "caso-5",
+      "targets": [
+        "capilar"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "caso: dois inchaços",
+      "statement": "Dois pacientes têm pernas inchadas.\n\n**A.** Menino, 6 anos. Rosto inchado ao acordar e urina espumosa. Albumina no sangue 1,6 g/dL (normal: 3,5 a 5,0); muita proteína na urina. Veias do pescoço normais.\n\n**B.** Mulher, 72 anos, com insuficiência cardíaca. Cansaço, veias do pescoço dilatadas e inchaço que piora à tarde. Albumina 4,1 g/dL; sem proteína na urina.",
+      "fields": [
+        {
+          "id": "A",
+          "label": "A: o que mais explica a saída de líquido?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "linf",
+              "label": "Bloqueio dos vasos linfáticos"
+            },
+            {
+              "value": "onc",
+              "label": "Queda da pressão oncótica do plasma"
+            },
+            {
+              "value": "perm",
+              "label": "Capilares danificados por infecção"
+            },
+            {
+              "value": "hid",
+              "label": "Aumento da pressão hidrostática nos capilares"
+            }
+          ],
+          "answer": "onc"
+        },
+        {
+          "id": "B",
+          "label": "B: o que mais explica a saída de líquido?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "linf",
+              "label": "Bloqueio dos vasos linfáticos"
+            },
+            {
+              "value": "onc",
+              "label": "Queda da pressão oncótica do plasma"
+            },
+            {
+              "value": "perm",
+              "label": "Capilares danificados por infecção"
+            },
+            {
+              "value": "hid",
+              "label": "Aumento da pressão hidrostática nos capilares"
+            }
+          ],
+          "answer": "hid"
+        },
+        {
+          "id": "tarde",
+          "label": "Por que o inchaço de B piora à tarde?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "alb",
+              "label": "A albumina cai ao longo do dia"
+            },
+            {
+              "value": "linf",
+              "label": "Os linfáticos param durante o dia"
+            },
+            {
+              "value": "rim",
+              "label": "O rim perde proteína à tarde"
+            },
+            {
+              "value": "grav",
+              "label": "Horas em pé elevam a pressão nos capilares das pernas"
+            }
+          ],
+          "answer": "grav"
+        }
+      ],
+      "reasoningSteps": [
+        "O inchaço surge do desequilíbrio entre a força que empurra e a que segura o líquido.",
+        "Em A, a albumina baixa enfraquece a força que segura.",
+        "Em B, as veias dilatadas indicam pressão alta antes do coração, que se transmite aos capilares.",
+        "A gravidade soma pressão nas pernas durante o dia."
+      ],
+      "hints": [
+        "Compare a albumina e as veias do pescoço dos dois.",
+        "Em um, falta algo no plasma; no outro, o sangue está represado.",
+        "São duas forças opostas na parede do capilar.",
+        "Pressão oncótica segura o líquido; pressão hidrostática o empurra."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "A": "hid"
+          },
+          "kind": "discrimination",
+          "feedback": "As veias do pescoço de A são normais. Que exame dele está muito alterado?"
+        },
+        {
+          "when": {
+            "B": "onc"
+          },
+          "kind": "discrimination",
+          "feedback": "A albumina de B está normal. O que as veias dilatadas indicam?"
+        }
+      ],
+      "solution": "Em A, o quadro sugere síndrome nefrótica: a perda de albumina na urina **reduz a pressão oncótica**. Em B, o sangue represado antes do coração **aumenta a pressão hidrostática**, e a gravidade piora isso ao longo do dia. A retenção de sal pelo rim também contribui nos dois casos.",
+      "evidence": []
+    },
+    {
+      "id": "caso-6",
+      "targets": [
+        "adh"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "caso: sódio baixo",
+      "statement": "**Homem, 63 anos,** fumante, com um tumor no pulmão recém-descoberto. A família o trouxe por confusão mental que piora há dias. Não há inchaço, e a pressão é normal.\n\n**Exames:** sódio no sangue 118 mEq/L (normal: 135 a 145); concentração do plasma 246 mOsm/kg (normal: 275 a 295); concentração da urina **520 mOsm/kg**.",
+      "fields": [
+        {
+          "id": "esp",
+          "label": "Em uma pessoa saudável com plasma assim: liberação de ADH",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "mec",
+          "label": "O que a urina concentrada dele indica?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "rim",
+              "label": "O rim não responde ao ADH"
+            },
+            {
+              "value": "sem",
+              "label": "Há ADH agindo mesmo com o plasma diluído"
+            },
+            {
+              "value": "falta",
+              "label": "Falta ADH"
+            },
+            {
+              "value": "sede",
+              "label": "Ele está desidratado e o rim responde bem"
+            }
+          ],
+          "answer": "sem"
+        },
+        {
+          "id": "cel",
+          "label": "Volume das células do cérebro",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "agua",
+          "label": "Se beber muita água, o sódio no sangue vai",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "O plasma está diluído; o normal seria parar o ADH e eliminar urina diluída.",
+        "A urina dele está concentrada, então há ADH agindo sem controle.",
+        "A água entra nas células, que incham; no cérebro, isso causa confusão.",
+        "Mais água, sem poder eliminá-la, dilui ainda mais o sódio."
+      ],
+      "hints": [
+        "Compare a concentração do plasma com a da urina.",
+        "O rim está guardando água quando deveria eliminá-la.",
+        "Pense no hormônio que decide isso e em quem o controla.",
+        "O ADH está ativo de forma inadequada.",
+        "Para as células: a água vai do meio mais diluído para o mais concentrado."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "mec": "sede"
+          },
+          "kind": "discrimination",
+          "feedback": "Na desidratação, o plasma estaria diluído ou concentrado?"
+        },
+        {
+          "when": {
+            "mec": "falta"
+          },
+          "kind": "structural",
+          "feedback": "Sem ADH, a urina seria diluída. Como está a dele?"
+        },
+        {
+          "when": {
+            "cel": "down"
+          },
+          "kind": "execution",
+          "feedback": "O plasma está mais diluído que o interior das células. Para onde vai a água?"
+        }
+      ],
+      "solution": "Com o plasma diluído, o ADH deveria **cair**. A urina concentrada mostra que ele continua agindo, o que sugere secreção inapropriada, às vezes causada por tumores de pulmão. A água retida entra nas células, que **incham**. Beber mais água **reduziria** ainda mais o sódio.",
+      "evidence": []
+    },
+    {
+      "id": "caso-7",
+      "targets": [
+        "adh"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "caso: teste sem água",
+      "statement": "Dois pacientes urinam cerca de 8 litros por dia, com urina muito diluída. Sob vigilância, ficam horas sem beber. Depois, recebem um remédio que imita o ADH.\n\n**Concentração da urina (mOsm/kg)**\n\n**A.** Início: 120. Sem água: 650. Após o remédio: 660.\n\n**B.** Início: 110. Sem água: 130. Após o remédio: 600.",
+      "fields": [
+        {
+          "id": "A",
+          "label": "A: qual é o problema mais provável?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "ac",
+              "label": "Produz ADH demais"
+            },
+            {
+              "value": "prod",
+              "label": "Não produz ADH suficiente"
+            },
+            {
+              "value": "rim",
+              "label": "O rim não responde ao ADH"
+            },
+            {
+              "value": "agua",
+              "label": "Bebe água em excesso"
+            }
+          ],
+          "answer": "agua"
+        },
+        {
+          "id": "B",
+          "label": "B: qual é o problema mais provável?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "ac",
+              "label": "Produz ADH demais"
+            },
+            {
+              "value": "prod",
+              "label": "Não produz ADH suficiente"
+            },
+            {
+              "value": "rim",
+              "label": "O rim não responde ao ADH"
+            },
+            {
+              "value": "agua",
+              "label": "Bebe água em excesso"
+            }
+          ],
+          "answer": "prod"
+        },
+        {
+          "id": "osmB",
+          "label": "B, durante as horas sem água: concentração do plasma",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "nef",
+          "label": "Se o rim de B não respondesse ao ADH, o remédio deixaria a concentração da urina",
+          "type": "direction",
+          "answer": "same"
+        }
+      ],
+      "reasoningSteps": [
+        "O teste separa produzir ADH de responder a ele.",
+        "A concentra a urina sem ajuda: produz ADH e responde a ele.",
+        "B não concentra sem água, mas concentra com o remédio: o rim responde, falta o hormônio.",
+        "Sem beber e perdendo água, o plasma de B fica concentrado."
+      ],
+      "hints": [
+        "Em qual paciente a falta de água já bastou para mudar a urina?",
+        "Cada etapa testa uma peça: primeiro a produção, depois a resposta.",
+        "As peças são o cérebro, que libera o hormônio, e o rim, que obedece.",
+        "O remédio substitui o ADH. Se funciona, o rim está bom."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "B": "rim"
+          },
+          "kind": "discrimination",
+          "feedback": "O remédio mudou muito a urina de B. O rim dele responde ou não?"
+        },
+        {
+          "when": {
+            "A": "prod"
+          },
+          "kind": "discrimination",
+          "feedback": "A conseguiu concentrar a urina antes do remédio. Com que hormônio?"
+        },
+        {
+          "when": {
+            "osmB": "down"
+          },
+          "kind": "execution",
+          "feedback": "B continuou perdendo água sem repor. O que ocorre com o plasma?"
+        }
+      ],
+      "solution": "A concentra a urina ao ficar sem água: o ADH e o rim funcionam, e o problema é **beber em excesso**. B só concentra com o remédio: o rim responde, mas **falta ADH**, o que sugere diabetes insípido central. Sem água, o plasma de B fica **mais concentrado**. Se o rim não respondesse, o remédio quase não mudaria a urina.",
+      "evidence": []
+    },
+    {
+      "id": "caso-8",
+      "targets": [
+        "baro",
+        "pressao"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "caso: frequência enganosa",
+      "statement": "**Homem, 70 anos,** toma um betabloqueador para pressão alta. Há dois dias tem fezes pretas e com cheiro forte. Hoje quase desmaiou.\n\n**Exame:** pele fria e pálida, pressão 88/54 mmHg, frequência cardíaca **68/min**.\n\nUm colega comenta: \"O coração não está acelerado, então o sangramento deve ser pequeno.\"",
+      "fields": [
+        {
+          "id": "sens",
+          "label": "Estiramento dos sensores de pressão",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "simp",
+          "label": "Atividade do sistema simpático",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "rvp",
+          "label": "Resistência dos vasos",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "fc",
+          "label": "Por que a frequência não subiu?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "para",
+              "label": "A pressão baixa ativou o freio parassimpático"
+            },
+            {
+              "value": "sens",
+              "label": "Os sensores não detectaram a queda"
+            },
+            {
+              "value": "beta",
+              "label": "O remédio impede a ação do simpático no coração"
+            },
+            {
+              "value": "peq",
+              "label": "A perda de sangue foi pequena"
+            }
+          ],
+          "answer": "beta"
+        },
+        {
+          "id": "col",
+          "label": "O raciocínio do colega é:",
+          "type": "choice",
+          "options": [
+            {
+              "value": "ok",
+              "label": "Correto: sem aceleração não há perda importante"
+            },
+            {
+              "value": "pele",
+              "label": "Correto, porque a pele está fria"
+            },
+            {
+              "value": "inseg",
+              "label": "Inseguro: a frequência pode enganar neste paciente"
+            },
+            {
+              "value": "idade",
+              "label": "Correto, por causa da idade"
+            }
+          ],
+          "answer": "inseg"
+        }
+      ],
+      "reasoningSteps": [
+        "Fezes pretas sugerem sangramento digestivo; a pressão baixa e a pele fria sugerem perda importante.",
+        "Os sensores detectam a queda e ativam o simpático.",
+        "Os vasos se contraem, o que explica a pele fria.",
+        "O betabloqueador impede que o coração acelere, e o sinal esperado some."
+      ],
+      "hints": [
+        "Há um dado na primeira frase que muda a leitura dos outros.",
+        "Parte da resposta do corpo aparece, e parte está faltando.",
+        "Siga o reflexo: sensor, comando, vasos e coração. Onde ele foi interrompido?",
+        "O reflexo barorreceptor está ativo, mas uma de suas saídas está bloqueada."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "fc": "peq"
+          },
+          "kind": "structural",
+          "feedback": "Junte a pressão, a pele e o quase desmaio. Parece uma perda pequena?"
+        },
+        {
+          "when": {
+            "fc": "sens"
+          },
+          "kind": "discrimination",
+          "feedback": "A pele fria mostra que os vasos se contraíram. Quem mandou?"
+        },
+        {
+          "when": {
+            "simp": "down"
+          },
+          "kind": "discrimination",
+          "feedback": "O coração não acelerou, mas o que a pele fria indica sobre o simpático?"
+        }
+      ],
+      "solution": "A pressão baixa **reduz** o estiramento dos barorreceptores, e o simpático **aumenta**. Os vasos se contraem, a resistência **sobe** e a pele esfria. O betabloqueador impede a aceleração do coração, então a frequência normal **não** descarta uma perda grave.",
       "evidence": []
     }
   ]

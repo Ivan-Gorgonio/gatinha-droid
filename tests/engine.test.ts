@@ -198,7 +198,7 @@ describe('event-derived progress', () => {
     expect(p.has('test/b')).toBe(true);
     expect(p.has('other/a')).toBe(false);
   });
-  it('difficulty starts 1, adapts separately per mode, clamps 1..3', () => {
+  it('difficulty starts in the middle, adapts separately per mode, clamps 1..3', () => {
     const seq = [attempt(), attempt({
       id: 'b'
     }), attempt({
@@ -210,7 +210,7 @@ describe('event-derived progress', () => {
     })];
     let p = deriveProgress([bank()], seq).get('test/a')!;
     expect(p.modes.recall.difficulty).toBe(3);
-    expect(p.modes.discrimination.difficulty).toBe(1);
+    expect(p.modes.discrimination.difficulty).toBe(2);
     p = deriveProgress([bank()], [...seq, ...Array.from({
       length: 5
     }, (_, i) => attempt({
@@ -447,8 +447,8 @@ describe('deterministic selection', () => {
       cueClass: 'y',
       outcome: 'clean'
     }];
-    pack.exercises[0].difficulty = 3;
-    pack.exercises[1].difficulty = 2;
+    pack.exercises[0].difficulty = 2;
+    pack.exercises[1].difficulty = 3;
     expect(selectNext(s, [attempt()], [], 2000)!.exercise.id).toBe('a-1');
     pack.exercises.forEach(e => e.difficulty = 1);
     pack.exercises[1].cueClass = 'a-0';
@@ -554,7 +554,7 @@ describe('deterministic selection', () => {
         s = advanceSession(s, attempts, [], day * DAY + 20000);
       }
       expect(new Set(s.entries.map(e => e.exerciseId)).size).toBe(s.entries.length);
-      expect(s.entries.length).toBeLessThanOrEqual(14);
+      expect(s.entries.length).toBeLessThanOrEqual(15);
     }
     expect([...deriveProgress([demoPack], attempts).values()].every(p => p.stage >= 0 && p.stage <= 5)).toBe(true);
   });
