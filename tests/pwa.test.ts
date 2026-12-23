@@ -1,6 +1,14 @@
 import { runInNewContext } from 'node:vm';
 import { describe, expect, it, vi } from 'vitest';
 import { serviceWorkerSource } from '../tools/service-worker';
+import { readFileSync } from 'node:fs';
+
+it('allows data URIs only in the image CSP directive', () => {
+  const html = readFileSync('index.html', 'utf8');
+  const csp = /http-equiv="Content-Security-Policy" content="([^"]+)"/.exec(html)![1];
+  const directives = csp.split(';').map(s => s.trim());
+  expect(directives.filter(s => s.includes('data:'))).toEqual(["img-src 'self' blob: data:"]);
+});
 describe('offline worker', () => {
   it('precaches sub-path assets, keeps old version until explicit tap, clears only its own old caches, falls back offline', async () => {
     const listeners = new Map<string, (event: Record<string, unknown>) => void>(),

@@ -57,6 +57,22 @@ export function validatePack(input: unknown): ValidationError[] {
       if (typeof s.url === 'string' && !/^https?:\/\/[^\s]+$/i.test(s.url)) fail(`${p}.url`, 'A URL deve começar com http:// ou https://.');
     }
   });
+  const coordinate = (v: unknown, p: string) => {
+    if (typeof v !== 'number' || !Number.isFinite(v) || v < 0 || v > 100) fail(p, 'Coordenada deve estar entre 0 e 100.');
+  };
+  const figures = (root.figures === undefined ? [] : list(root.figures, 'figures')).map((x, i) => object(x, `figures[${i}]`));
+  unique(figures, 'figures');
+  figures.forEach((f, i) => {
+    const p = `figures[${i}]`;
+    text(f.alt, `${p}.alt`);
+    text(f.credit, `${p}.credit`);
+    for (const key of ['width', 'height']) {
+      if (typeof f[key] !== 'number' || !Number.isFinite(f[key]) || Number(f[key]) <= 0) fail(`${p}.${key}`, 'Dimensão deve ser um número finito maior que zero.');
+    }
+    const match = typeof f.src === 'string' ? /^data:image\/(png|jpeg|webp|svg\+xml);base64,([A-Za-z0-9+/]*={0,2})$/.exec(f.src) : null;
+    if (!match || !match[2] || match[2].length % 4 !== 0 || !/^(?:[A-Za-z0-9+/]{4}|[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)$/.test(match[2].slice(-4))) fail(`${p}.src`, 'Use uma imagem PNG, JPEG, WebP ou SVG em data URI base64.');
+    else if (match[2].length / 4 * 3 - (match[2].endsWith('==') ? 2 : match[2].endsWith('=') ? 1 : 0) > 2 * 1024 * 1024) fail(`${p}.src`, 'A imagem deve ter no máximo 2 MB.');
+  });
   const props = list(root.propositions, 'propositions').map((x, i) => object(x, `propositions[${i}]`));
   unique(props, 'propositions');
   props.forEach((s, i) => {
@@ -114,6 +130,18 @@ export function validatePack(input: unknown): ValidationError[] {
     strings(e.reasoningSteps, `${p}.reasoningSteps`, 1);
     const hints = list(e.hints, `${p}.hints`, 1, 6);
     hints.forEach((x, j) => text(x, `${p}.hints[${j}]`));
+    let figure: Obj | undefined;
+    if (e.figure !== undefined) {
+      const reference = object(e.figure, `${p}.figure`);
+      text(reference.id, `${p}.figure.id`);
+      figure = figures.find(f => f.id === reference.id);
+      if (!figure) fail(`${p}.figure.id`, 'Figura não encontrada.');
+      if (reference.marker !== undefined) {
+        const marker = object(reference.marker, `${p}.figure.marker`);
+        coordinate(marker.x, `${p}.figure.marker.x`);
+        coordinate(marker.y, `${p}.figure.marker.y`);
+      }
+    }
     const fields = list(e.fields, `${p}.fields`, 1).map((x, j) => object(x, `${p}.fields[${j}]`));
     unique(fields, `${p}.fields`);
     fields.forEach((f, j) => {
@@ -130,6 +158,23 @@ export function validatePack(input: unknown): ValidationError[] {
         answers.forEach(a => {
           if (!options.some(o => o.value === a)) fail(`${fp}.answer`, 'Resposta não encontrada nas opções.');
         });
+      } else if (f.type === 'point') {
+        if (!figure) fail(fp, 'Campo point exige uma figura no exercício.');
+        const points = list(f.points, `${fp}.points`, 2, 8).map((x, k) => object(x, `${fp}.points[${k}]`));
+        unique(points, `${fp}.points`, 'value');
+        text(f.answer, `${fp}.answer`);
+        if (!points.some(point => point.value === f.answer)) fail(`${fp}.answer`, 'Resposta não encontrada nos pontos.');
+        points.forEach((point, k) => {
+          text(point.label, `${fp}.points[${k}].label`);
+          coordinate(point.x, `${fp}.points[${k}].x`);
+          coordinate(point.y, `${fp}.points[${k}].y`);
+          for (const other of points.slice(0, k)) {
+            if (figure && typeof figure.height === 'number' && typeof figure.width === 'number' && [point.x, point.y, other.x, other.y].every(v => typeof v === 'number' && Number.isFinite(v))) {
+              const distance = Math.hypot(Number(point.x) - Number(other.x), (Number(point.y) - Number(other.y)) * Number(figure.height) / Number(figure.width));
+              if (distance < 13) fail(`${fp}.points[${k}]`, 'Os pontos devem ficar a pelo menos 13% da largura entre si.');
+            }
+          }
+        });
       } else if (f.type === 'text') strings(f.accepted, `${fp}.accepted`, 1);else fail(`${fp}.type`, 'Tipo de campo inválido.');
     });
     list(e.mistakes, `${p}.mistakes`).forEach((m, j) => {
@@ -143,8 +188,8 @@ export function validatePack(input: unknown): ValidationError[] {
       let allCorrect = entries.length > 0;
       for (const [id, value] of entries) {
         const f = fields.find(f => f.id === id);
-        const allowed = f?.type === 'direction' ? ['up', 'down', 'same'] : f?.type === 'choice' && Array.isArray(f.options) ? f.options.filter(isObject).map(o => o.value) : [];
-        if (!allowed.includes(value)) fail(`${mp}.when.${id}`, 'Campo ou valor inválido: use direction/choice.');
+        const allowed = f?.type === 'direction' ? ['up', 'down', 'same'] : f?.type === 'choice' && Array.isArray(f.options) ? f.options.filter(isObject).map(o => o.value) : f?.type === 'point' && Array.isArray(f.points) ? f.points.filter(isObject).map(o => o.value) : [];
+        if (!allowed.includes(value)) fail(`${mp}.when.${id}`, 'Campo ou valor inválido: use direction/choice/point.');
         if (!f || f.answer !== value) allCorrect = false;
       }
       if (allCorrect) fail(`${mp}.when`, 'O erro não pode corresponder somente a respostas corretas.');

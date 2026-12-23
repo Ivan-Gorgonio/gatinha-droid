@@ -21,13 +21,17 @@ export async function checkPack(value: unknown, sourcesDir = 'conteudo/fontes'):
     warnings
   };
   const pack = value as Pack;
+  for (const figure of pack.figures ?? []) {
+    if (!pack.exercises.some(e => e.figure?.id === figure.id)) warnings.push(`${figure.id}: figura não utilizada.`);
+    if (!figure.credit.replace(/[\s\p{P}\p{Cf}]/gu, '') || /^(?:n\/?a|sem cr[eé]dito|a definir|tbd)$/i.test(figure.credit.trim())) warnings.push(`${figure.id}: crédito parece vazio; informe autor, fonte e licença.`);
+  }
   for (const p of pack.propositions) {
     const recalls = pack.exercises.filter(e => e.mode === 'recall' && e.targets.includes(p.id));
     if (new Set(recalls.map(e => e.cueClass)).size < 2) warnings.push(`${p.id}: menos de 2 exercícios de lembrar com pistas distintas.`);
     for (const e of pack.exercises.filter(e => e.targets.includes(p.id))) if (e.statement.includes(p.text)) warnings.push(`${e.id}: enunciado contém o texto da proposição ${p.id}.`);
   }
-  const choices = pack.exercises.flatMap(e => e.fields.filter(f => f.type === 'choice'));
-  const firstIsRight = choices.filter(f => f.options[0].value === f.answer).length;
+  const choices = pack.exercises.flatMap(e => e.fields.filter(f => f.type === 'choice' || f.type === 'point'));
+  const firstIsRight = choices.filter(f => (f.type === 'point' ? f.points : f.options)[0].value === f.answer).length;
   if (choices.length >= 5 && firstIsRight > choices.length / 2) warnings.push(`A resposta certa é a primeira opção em ${firstIsRight} de ${choices.length} campos: embaralhe.`);
   if (pack.exercises.length >= 10 && !pack.exercises.some(e => e.difficulty === 3)) warnings.push('Nenhum exercício de dificuldade 3: a sessão não terá casos difíceis.');
   if (!pack.demo) {

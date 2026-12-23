@@ -17,6 +17,20 @@ export interface Option {
   value: string;
   label: string;
 }
+export interface Figure {
+  id: string;
+  src: string;
+  width: number;
+  height: number;
+  alt: string;
+  credit: string;
+}
+export interface Point {
+  value: string;
+  label: string;
+  x: number;
+  y: number;
+}
 export type Field = {
   id: string;
   label: string;
@@ -31,6 +45,10 @@ export type Field = {
   type: 'multi';
   options: Option[];
   answer: string[];
+} | {
+  type: 'point';
+  points: Point[];
+  answer: string;
 } | {
   type: 'text';
   accepted: string[];
@@ -47,6 +65,7 @@ export interface Exercise {
   difficulty: 1 | 2 | 3;
   cueClass: string;
   statement: string;
+  figure?: { id: string; marker?: { x: number; y: number } };
   fields: Field[];
   reasoningSteps: string[];
   hints: string[];
@@ -67,6 +86,7 @@ export interface Pack {
   sources: Source[];
   propositions: Proposition[];
   exercises: Exercise[];
+  figures?: Figure[];
 }
 export interface Attempt {
   id: string;

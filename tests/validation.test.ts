@@ -8,7 +8,7 @@ import { join } from 'node:path';
 describe('pack validator', () => {
   it('accepts the demo pack', () => {
     const demo = copyDemo();
-    expect(demo.exercises).toHaveLength(26);
+    expect(demo.exercises).toHaveLength(39);
     expect(validatePack(demo)).toEqual([]);
   });
   it.each([null, 42, 'text', [], {}, {

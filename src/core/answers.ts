@@ -3,7 +3,7 @@ import { MISSED_HINTS, MISSED_WRONG_TRIES } from './constants';
 export const normalizeText = (s: string) => s.trim().normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').replace(/\s+/g, ' ').replace(/[.!?,;:…]+$/g, '').trim();
 export const answerFingerprint = (a: Answers) => JSON.stringify(Object.keys(a).sort().map(k => [k, Array.isArray(a[k]) ? [...(a[k] as string[])].sort() : a[k]]));
 export function isAnswered(f: Field, v: unknown): boolean {
-  return f.type === 'multi' ? Array.isArray(v) && v.length > 0 && v.every(x => f.options.some(o => o.value === x)) : typeof v === 'string' && !!v.trim() && (f.type === 'text' || (f.type === 'direction' ? ['up', 'down', 'same'].includes(v) : f.options.some(o => o.value === v)));
+  return f.type === 'multi' ? Array.isArray(v) && v.length > 0 && v.every(x => f.options.some(o => o.value === x)) : typeof v === 'string' && !!v.trim() && (f.type === 'text' || (f.type === 'direction' ? ['up', 'down', 'same'].includes(v) : (f.type === 'point' ? f.points : f.options).some(o => o.value === v)));
 }
 export function fieldCorrect(f: Field, v: unknown): boolean {
   if (!isAnswered(f, v)) return false;
@@ -34,6 +34,6 @@ export function answerText(f: Field, v: string | string[] | undefined): string {
   if (v === undefined) return '(em branco)';
   if (f.type === 'text') return String(v);
   if (f.type === 'direction') return DIRECTION_LABEL[String(v)] ?? String(v);
-  return [v].flat().map(x => f.options.find(o => o.value === x)?.label ?? x).join(', ');
+  return [v].flat().map(x => (f.type === 'point' ? f.points : f.options).find(o => o.value === x)?.label ?? x).join(', ');
 }
 export const correctAnswer = (f: Field): string => f.type === 'text' ? f.accepted.join(' / ') : answerText(f, f.answer);

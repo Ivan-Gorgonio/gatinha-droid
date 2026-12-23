@@ -60,7 +60,7 @@ describe('variação de dificuldade', () => {
   });
   it('mostra todos os casos difíceis antes de repetir algum', () => {
     const attempts: Attempt[] = [], cases: string[] = [];
-    for (let day = 0; day < 2; day++) {
+    for (let day = 0; day < 3; day++) {
       const data = { packs: [pack], attempts, reports: [], settings: { sessionLength: 10, topic: '' } } as unknown as AppData;
       let s = newSession(`d${day}`, data);
       for (let i = 0; i < 10; i++) {

@@ -44,7 +44,7 @@ A sessão alterna um exercício no nível dela com um difícil. O pacote precisa
 |---|---|---|
 | 1 | Uma ideia, uma decisão. Usado depois de um erro. | até 40 palavras |
 | 2 | Uma ideia em situação menos óbvia, ou dois casos quase iguais. | 25 a 60 palavras |
-| 3 | **Caso clínico**: juntar dados, separar causa de resposta, notar o que engana. | 60 a 130 palavras |
+| 3 | **Caso clínico**: juntar dados, separar causa de resposta, notar o que engana. | 45 a 130 palavras |
 
 Meta por pacote: cerca de 20% no nível 1, 40% no nível 2 e 40% no nível 3.
 
@@ -57,6 +57,17 @@ Um caso clínico de nível 3 tem:
 Confira a coerência dos números (por exemplo, pH, CO₂ e bicarbonato entre si).
 
 Em múltipla escolha, cada opção errada é um engano plausível e a posição da certa varia.
+
+## Anatomia com figuras
+Três formatos, misturados: **tocar na estrutura** (`point`), **nomear a marcada** (`figure.marker` + campo `text`)
+e **múltipla escolha**. Nos níveis 2 e 3, a figura serve ao raciocínio: "qual nervo foi lesado?", nunca só "onde fica X?".
+
+- Figura sem nomes escritos nas estruturas; o texto alternativo também não entrega respostas.
+- Use só desenho próprio, imagem de licença livre ou figura do material dela. Registre autor, fonte e licença em `credit`.
+  Livros comerciais (Sobotta, Moore, Kenhub) não entram em pacote publicado no site.
+- As opções de toque incluem as confusões reais: vizinhas, mesma função, lado oposto.
+- Confira cada ponto **por cima da imagem**, em tela de celular, antes de entregar.
+- Em caso clínico, pergunte pelo que foi **poupado**: é o que localiza a lesão.
 
 ## Dicas (até 6, uma ideia por dica)
 1. Onde olhar no enunciado.

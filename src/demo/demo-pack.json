@@ -1,8 +1,8 @@
 {
   "formatVersion": 1,
   "id": "demo-fisiologia",
-  "title": "Demonstração: fisiologia e casos",
-  "version": 2,
+  "title": "Demonstração: fisiologia, casos e anatomia",
+  "version": 3,
   "demo": true,
   "sources": [],
   "propositions": [
@@ -45,6 +45,26 @@
       "text": "O líquido sai mais dos capilares quando a pressão hidrostática dentro deles aumenta ou quando a pressão oncótica do plasma, mantida sobretudo pela albumina, diminui.",
       "topic": "Fisiologia cardiovascular",
       "dependsOn": []
+    },
+    {
+      "id": "cor",
+      "text": "O sangue passa pelo átrio e ventrículo direitos, vai aos pulmões pelo tronco pulmonar, volta ao átrio esquerdo e sai do ventrículo esquerdo pela aorta. O ventrículo direito forma a maior parte da frente do coração; o átrio esquerdo fica atrás, junto ao esôfago.",
+      "topic": "Anatomia do coração",
+      "dependsOn": []
+    },
+    {
+      "id": "plexo",
+      "text": "No plexo braquial, C5 e C6 formam o tronco superior, C7 o médio, e C8 e T1 o inferior. Lesões altas afetam sobretudo ombro e cotovelo; lesões baixas, a mão.",
+      "topic": "Anatomia do membro superior",
+      "dependsOn": []
+    },
+    {
+      "id": "nervos",
+      "text": "Cada nervo terminal do braço tem músculos e áreas de pele próprios: o axilar move o deltoide; o radial estende o punho; o musculocutâneo dobra o cotovelo; o mediano opõe o polegar; o ulnar move a maioria dos músculos pequenos da mão.",
+      "topic": "Anatomia do membro superior",
+      "dependsOn": [
+        "plexo"
+      ]
     }
   ],
   "exercises": [
@@ -1948,6 +1968,1402 @@
       ],
       "solution": "A pressão baixa **reduz** o estiramento dos barorreceptores, e o simpático **aumenta**. Os vasos se contraem, a resistência **sobe** e a pele esfria. O betabloqueador impede a aceleração do coração, então a frequência normal **não** descarta uma perda grave.",
       "evidence": []
+    },
+    {
+      "id": "cor-r1",
+      "targets": [
+        "cor"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "trajeto de um cateter",
+      "statement": "Um tubo fino entra por uma veia do braço e avança no mesmo sentido do sangue até chegar ao coração.\n\nEm qual câmara ele entra primeiro?",
+      "figure": {
+        "id": "coracao"
+      },
+      "fields": [
+        {
+          "id": "cam",
+          "label": "Câmara",
+          "type": "point",
+          "points": [
+            {
+              "value": "ad",
+              "label": "Átrio direito",
+              "x": 23.0,
+              "y": 45.5
+            },
+            {
+              "value": "vd",
+              "label": "Ventrículo direito",
+              "x": 36.5,
+              "y": 73.9
+            },
+            {
+              "value": "ae",
+              "label": "Átrio esquerdo",
+              "x": 78.0,
+              "y": 45.0
+            },
+            {
+              "value": "ve",
+              "label": "Ventrículo esquerdo",
+              "x": 70.5,
+              "y": 76.1
+            }
+          ],
+          "answer": "ad"
+        }
+      ],
+      "reasoningSteps": [
+        "As veias do corpo levam sangue de volta ao coração.",
+        "As veias cavas desembocam no átrio direito.",
+        "No esquema, o lado direito do paciente está à esquerda da figura."
+      ],
+      "hints": [
+        "O tubo segue o sentido do sangue em uma veia. Para onde ele corre?",
+        "O sangue das veias do corpo ainda não passou pelos pulmões.",
+        "Pense em qual lado do coração recebe o sangue do corpo. Confira os lados na figura.",
+        "As veias cavas levam a uma câmara de entrada: um átrio."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "cam": "ae"
+          },
+          "kind": "discrimination",
+          "feedback": "Essa câmara recebe sangue que acabou de sair de qual órgão?"
+        },
+        {
+          "when": {
+            "cam": "vd"
+          },
+          "kind": "execution",
+          "feedback": "O lado está certo. O sangue chega primeiro a essa câmara ou à que fica antes dela?"
+        }
+      ],
+      "solution": "O sangue das veias do braço chega à veia cava superior, que desemboca no **átrio direito**. A figura mostra o coração de frente, então o lado direito do paciente aparece à esquerda.",
+      "evidence": []
+    },
+    {
+      "id": "cor-r2",
+      "targets": [
+        "cor"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "nomear vaso marcado",
+      "statement": "Observe o vaso marcado na figura. Siga-o até a câmara de onde ele sai.",
+      "figure": {
+        "id": "coracao",
+        "marker": {
+          "x": 56.0,
+          "y": 36.4
+        }
+      },
+      "fields": [
+        {
+          "id": "nome",
+          "label": "Qual é o nome do vaso?",
+          "type": "text",
+          "accepted": [
+            "tronco pulmonar",
+            "artéria pulmonar",
+            "tronco da artéria pulmonar",
+            "tronco das pulmonares"
+          ]
+        },
+        {
+          "id": "sg",
+          "label": "Em um adulto saudável, o sangue dentro dele é",
+          "type": "choice",
+          "options": [
+            {
+              "value": "rico",
+              "label": "rico em oxigênio, como o das outras artérias"
+            },
+            {
+              "value": "pobre",
+              "label": "pobre em oxigênio, a caminho dos pulmões"
+            },
+            {
+              "value": "mist",
+              "label": "uma mistura dos dois lados do coração"
+            }
+          ],
+          "answer": "pobre"
+        }
+      ],
+      "reasoningSteps": [
+        "O vaso sai do ventrículo direito.",
+        "O ventrículo direito bombeia sangue para os pulmões.",
+        "É uma artéria porque sai do coração, não por causa do oxigênio."
+      ],
+      "hints": [
+        "De qual câmara o vaso sai?",
+        "Depois dessa câmara, o sangue ainda precisa receber oxigênio.",
+        "O nome do vaso vem do órgão de destino.",
+        "Ele leva o sangue do ventrículo direito aos pulmões."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "sg": "rico"
+          },
+          "kind": "structural",
+          "feedback": "Artéria é o vaso que sai do coração. Este sangue já passou pelos pulmões?"
+        }
+      ],
+      "solution": "É o **tronco pulmonar**, que sai do ventrículo direito. O sangue é **pobre** em oxigênio: vai aos pulmões para recebê-lo. O que define uma artéria é o sentido do fluxo, não o oxigênio.",
+      "evidence": []
+    },
+    {
+      "id": "cor-d1",
+      "targets": [
+        "cor"
+      ],
+      "mode": "discrimination",
+      "difficulty": 2,
+      "cueClass": "dois coágulos",
+      "statement": "Um coágulo se solta em cada paciente. Nenhum tem comunicação anormal entre os lados do coração.\n\n**A.** O coágulo estava em uma veia profunda da perna.\n\n**B.** O coágulo estava no átrio esquerdo.\n\nOnde cada um tende a ficar preso?",
+      "fields": [
+        {
+          "id": "A",
+          "label": "A",
+          "type": "choice",
+          "options": [
+            {
+              "value": "cer",
+              "label": "Artéria do cérebro"
+            },
+            {
+              "value": "pul",
+              "label": "Artéria do pulmão"
+            },
+            {
+              "value": "cor",
+              "label": "Veia cava superior"
+            },
+            {
+              "value": "fig",
+              "label": "Veias do pulmão"
+            }
+          ],
+          "answer": "pul"
+        },
+        {
+          "id": "B",
+          "label": "B",
+          "type": "choice",
+          "options": [
+            {
+              "value": "cer",
+              "label": "Artéria do cérebro"
+            },
+            {
+              "value": "pul",
+              "label": "Artéria do pulmão"
+            },
+            {
+              "value": "cor",
+              "label": "Veia cava superior"
+            },
+            {
+              "value": "fig",
+              "label": "Veias do pulmão"
+            }
+          ],
+          "answer": "cer"
+        }
+      ],
+      "reasoningSteps": [
+        "Um coágulo segue o fluxo e para onde os vasos se estreitam.",
+        "Da perna, ele passa pelo coração direito e chega às artérias do pulmão.",
+        "Do átrio esquerdo, passa ao ventrículo esquerdo e à aorta, e pode chegar ao cérebro."
+      ],
+      "hints": [
+        "Siga o sentido do sangue a partir de cada ponto.",
+        "Vasos que recebem o fluxo vão se dividindo e ficando estreitos.",
+        "Pergunte de qual lado do coração cada coágulo parte.",
+        "O lado direito leva aos pulmões; o esquerdo, ao resto do corpo."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "A": "cer"
+          },
+          "kind": "discrimination",
+          "feedback": "Para chegar ao cérebro, ele teria de atravessar quais vasos muito finos antes?"
+        },
+        {
+          "when": {
+            "B": "pul"
+          },
+          "kind": "discrimination",
+          "feedback": "Do átrio esquerdo, para qual câmara o sangue segue?"
+        }
+      ],
+      "solution": "Em A, o coágulo passa pelo átrio e ventrículo direitos e fica preso em uma **artéria do pulmão**. Em B, segue pelo ventrículo esquerdo e pela aorta, e pode chegar a uma **artéria do cérebro** ou de outro órgão.",
+      "evidence": []
+    },
+    {
+      "id": "caso-cor-1",
+      "targets": [
+        "cor",
+        "capilar"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "caso: falta de ar ao deitar",
+      "statement": "**Mulher, 44 anos.** Teve febre reumática na infância. Há um ano sente falta de ar aos esforços e, agora, também ao se deitar. Nos últimos dias, a comida sólida parece parar no meio do peito.\n\n**Ultrassom do coração:** átrio esquerdo muito aumentado; ventrículo esquerdo de tamanho normal, com boa contração.",
+      "figure": {
+        "id": "coracao"
+      },
+      "fields": [
+        {
+          "id": "val",
+          "label": "Toque na estrutura que provavelmente está estreitada",
+          "type": "point",
+          "points": [
+            {
+              "value": "tri",
+              "label": "Valva tricúspide",
+              "x": 31.2,
+              "y": 58.6
+            },
+            {
+              "value": "mit",
+              "label": "Valva mitral",
+              "x": 72.5,
+              "y": 60.5
+            },
+            {
+              "value": "ao",
+              "label": "Aorta",
+              "x": 59.0,
+              "y": 11.4
+            },
+            {
+              "value": "tp",
+              "label": "Tronco pulmonar",
+              "x": 56.0,
+              "y": 36.4
+            }
+          ],
+          "answer": "mit"
+        },
+        {
+          "id": "cap",
+          "label": "Pressão nos capilares do pulmão, em relação ao normal",
+          "type": "direction",
+          "answer": "up"
+        },
+        {
+          "id": "eng",
+          "label": "Qual órgão, logo atrás do átrio aumentado, explica a dificuldade para engolir?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "tra",
+              "label": "Traqueia"
+            },
+            {
+              "value": "eso",
+              "label": "Esôfago"
+            },
+            {
+              "value": "tim",
+              "label": "Timo"
+            },
+            {
+              "value": "dia",
+              "label": "Diafragma"
+            }
+          ],
+          "answer": "eso"
+        },
+        {
+          "id": "ench",
+          "label": "Entrada de sangue no ventrículo esquerdo, por batimento",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "O átrio esquerdo está dilatado, mas o ventrículo não: o obstáculo está entre os dois.",
+        "A pressão se acumula para trás: átrio, veias pulmonares e capilares do pulmão.",
+        "Líquido sai desses capilares e causa falta de ar.",
+        "O átrio esquerdo fica à frente do esôfago e pode comprimi-lo."
+      ],
+      "hints": [
+        "Uma câmara está muito aumentada e a seguinte está normal. O que há entre elas?",
+        "Quando a saída é estreita, a pressão sobe antes do obstáculo.",
+        "Siga o sangue para trás a partir do átrio esquerdo.",
+        "O obstáculo é uma valva entre átrio e ventrículo, no lado esquerdo.",
+        "Para engolir: qual tubo passa pelo peito encostado na parte de trás do coração?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "val": "tri"
+          },
+          "kind": "discrimination",
+          "feedback": "Essa valva fica no lado direito. Qual átrio está aumentado?"
+        },
+        {
+          "when": {
+            "val": "ao"
+          },
+          "kind": "discrimination",
+          "feedback": "Com esse vaso obstruído, qual câmara sofreria primeiro?"
+        },
+        {
+          "when": {
+            "cap": "down"
+          },
+          "kind": "structural",
+          "feedback": "O sangue tem dificuldade para sair do átrio. O que ocorre com a pressão antes dele?"
+        }
+      ],
+      "solution": "O quadro sugere estreitamento da **valva mitral**. A pressão sobe no átrio esquerdo e se transmite às veias e aos capilares do pulmão, que deixam sair líquido. O átrio dilatado comprime o **esôfago**, logo atrás dele. O ventrículo esquerdo recebe **menos** sangue por batimento.",
+      "evidence": []
+    },
+    {
+      "id": "caso-cor-2",
+      "targets": [
+        "cor",
+        "pressao"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "caso: ferida no tórax",
+      "statement": "**Homem, 28 anos,** ferido por faca no quarto espaço entre as costelas, logo à esquerda do osso do peito.\n\n**Exame:** pressão 80/62 mmHg, frequência 130/min, veias do pescoço **dilatadas**, sons do coração abafados. O ar entra bem nos dois pulmões. Há pouco sangue visível fora do corpo.",
+      "figure": {
+        "id": "coracao"
+      },
+      "fields": [
+        {
+          "id": "cam",
+          "label": "Toque na câmara mais provável de ter sido atingida",
+          "type": "point",
+          "points": [
+            {
+              "value": "ad",
+              "label": "Átrio direito",
+              "x": 23.0,
+              "y": 45.5
+            },
+            {
+              "value": "vd",
+              "label": "Ventrículo direito",
+              "x": 36.5,
+              "y": 73.9
+            },
+            {
+              "value": "ae",
+              "label": "Átrio esquerdo",
+              "x": 78.0,
+              "y": 45.0
+            },
+            {
+              "value": "ve",
+              "label": "Ventrículo esquerdo",
+              "x": 70.5,
+              "y": 76.1
+            }
+          ],
+          "answer": "vd"
+        },
+        {
+          "id": "esp",
+          "label": "Onde o sangue está se acumulando?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "pleu",
+              "label": "Entre o pulmão e a parede do tórax"
+            },
+            {
+              "value": "peri",
+              "label": "Entre o coração e o saco que o envolve"
+            },
+            {
+              "value": "abd",
+              "label": "No abdome"
+            },
+            {
+              "value": "mio",
+              "label": "Dentro do músculo do coração"
+            }
+          ],
+          "answer": "peri"
+        },
+        {
+          "id": "ench",
+          "label": "Enchimento do coração, em relação ao normal",
+          "type": "direction",
+          "answer": "down"
+        },
+        {
+          "id": "ret",
+          "label": "Se esse sangue for retirado: pressão arterial",
+          "type": "direction",
+          "answer": "up"
+        }
+      ],
+      "reasoningSteps": [
+        "O ventrículo direito forma a maior parte da frente do coração, atrás do osso do peito.",
+        "O sangue preso no saco pericárdico comprime o coração por fora.",
+        "O coração não enche; o sangue se acumula nas veias, que dilatam.",
+        "Aliviar a compressão permite encher de novo, e o débito e a pressão sobem."
+      ],
+      "hints": [
+        "Se fosse só perda de sangue, como estariam as veias do pescoço?",
+        "O sangue chega ao coração, mas não consegue entrar.",
+        "Pense em qual câmara fica mais à frente e no que envolve o coração.",
+        "O saco pericárdico estica pouco em tão pouco tempo.",
+        "Menos enchimento reduz o débito. Pressão ≈ débito × resistência."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "cam": "ve"
+          },
+          "kind": "discrimination",
+          "feedback": "Essa câmara fica mais à esquerda e atrás. Qual está logo atrás do osso do peito?"
+        },
+        {
+          "when": {
+            "cam": "ae"
+          },
+          "kind": "structural",
+          "feedback": "Essa câmara fica na parte de trás do coração. De onde veio a faca?"
+        },
+        {
+          "when": {
+            "esp": "pleu"
+          },
+          "kind": "discrimination",
+          "feedback": "O ar entra bem nos dois pulmões. Isso combina com sangue comprimindo um deles?"
+        }
+      ],
+      "solution": "O **ventrículo direito** é a câmara mais anterior e a mais exposta nesse ponto. O sangue no **saco pericárdico** comprime o coração, o que sugere tamponamento. O enchimento **cai**, as veias do pescoço dilatam e a pressão despenca. Retirar o sangue permite o enchimento, e a pressão **sobe**.",
+      "evidence": []
+    },
+    {
+      "id": "plexo-r1",
+      "targets": [
+        "plexo"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "união de raízes",
+      "statement": "Na rede de nervos do braço, as raízes se juntam logo depois de sair da coluna.\n\nToque na estrutura formada pela união de C5 e C6.",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "pt",
+          "label": "Estrutura",
+          "type": "point",
+          "points": [
+            {
+              "value": "ts",
+              "label": "Tronco superior",
+              "x": 33.0,
+              "y": 20.0
+            },
+            {
+              "value": "ti",
+              "label": "Tronco inferior",
+              "x": 33.0,
+              "y": 72.5
+            },
+            {
+              "value": "med",
+              "label": "Nervo mediano",
+              "x": 88.0,
+              "y": 31.2
+            },
+            {
+              "value": "rad",
+              "label": "Nervo radial",
+              "x": 88.0,
+              "y": 68.8
+            }
+          ],
+          "answer": "ts"
+        }
+      ],
+      "reasoningSteps": [
+        "C5 e C6 são as duas raízes de cima.",
+        "Elas se unem no tronco superior."
+      ],
+      "hints": [
+        "Encontre C5 e C6 na figura e siga as linhas.",
+        "As duas linhas se encontram antes de qualquer divisão.",
+        "A primeira parte depois das raízes se chama tronco.",
+        "É o tronco mais alto dos três."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "pt": "ti"
+          },
+          "kind": "execution",
+          "feedback": "Siga as linhas a partir dos nomes das raízes. Quais chegam a esse ponto?"
+        }
+      ],
+      "solution": "C5 e C6 se unem no **tronco superior**. C7 segue sozinha como tronco médio, e C8 e T1 formam o tronco inferior.",
+      "evidence": []
+    },
+    {
+      "id": "plexo-r2",
+      "targets": [
+        "plexo"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "tração do braço para cima",
+      "statement": "Ao cair de uma árvore, uma pessoa se segura em um galho com uma só mão. O braço é puxado com força para cima. Depois, os dedos ficam fracos, mas o ombro e o cotovelo se movem bem.\n\nQual parte da rede foi mais esticada?",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "pt",
+          "label": "Toque na parte lesada",
+          "type": "point",
+          "points": [
+            {
+              "value": "ts",
+              "label": "Tronco superior",
+              "x": 33.0,
+              "y": 20.0
+            },
+            {
+              "value": "ti",
+              "label": "Tronco inferior",
+              "x": 33.0,
+              "y": 72.5
+            },
+            {
+              "value": "mc",
+              "label": "Nervo musculocutâneo",
+              "x": 88.0,
+              "y": 12.5
+            },
+            {
+              "value": "ax",
+              "label": "Nervo axilar",
+              "x": 88.0,
+              "y": 51.2
+            }
+          ],
+          "answer": "ti"
+        },
+        {
+          "id": "raiz",
+          "label": "Quais raízes chegam a ela?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "c5",
+              "label": "C5 e C6"
+            },
+            {
+              "value": "c7",
+              "label": "Só C7"
+            },
+            {
+              "value": "c8",
+              "label": "C8 e T1"
+            }
+          ],
+          "answer": "c8"
+        }
+      ],
+      "reasoningSteps": [
+        "Puxar o braço para cima estica as raízes mais baixas.",
+        "C8 e T1 formam o tronco inferior.",
+        "Elas comandam os músculos pequenos da mão."
+      ],
+      "hints": [
+        "Quais movimentos foram perdidos e quais foram mantidos?",
+        "Com o braço para cima, a parte de baixo da rede é a mais esticada.",
+        "As raízes altas cuidam do ombro; as baixas, da mão.",
+        "C8 e T1 se unem no tronco inferior."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "pt": "ts"
+          },
+          "kind": "discrimination",
+          "feedback": "Uma lesão ali afetaria o ombro. Como está o ombro dela?"
+        }
+      ],
+      "solution": "O braço puxado para cima estica as raízes baixas, **C8 e T1**, que formam o **tronco inferior**. Elas comandam os músculos pequenos da mão, e por isso ombro e cotovelo foram poupados.",
+      "evidence": []
+    },
+    {
+      "id": "nervo-r1",
+      "targets": [
+        "nervos"
+      ],
+      "mode": "recall",
+      "difficulty": 2,
+      "cueClass": "pancada no cotovelo",
+      "statement": "Uma pessoa bate a parte de dentro do cotovelo na quina da mesa. Sente um choque que vai até o dedo mínimo.\n\nQual nervo foi atingido?",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "pt",
+          "label": "Toque no nervo",
+          "type": "point",
+          "points": [
+            {
+              "value": "mc",
+              "label": "Nervo musculocutâneo",
+              "x": 88.0,
+              "y": 12.5
+            },
+            {
+              "value": "med",
+              "label": "Nervo mediano",
+              "x": 88.0,
+              "y": 31.2
+            },
+            {
+              "value": "ax",
+              "label": "Nervo axilar",
+              "x": 88.0,
+              "y": 51.2
+            },
+            {
+              "value": "rad",
+              "label": "Nervo radial",
+              "x": 88.0,
+              "y": 68.8
+            },
+            {
+              "value": "uln",
+              "label": "Nervo ulnar",
+              "x": 88.0,
+              "y": 86.2
+            }
+          ],
+          "answer": "uln"
+        },
+        {
+          "id": "mov",
+          "label": "Se ele fosse lesado de forma grave, qual movimento ficaria mais prejudicado?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "est",
+              "label": "Estender o punho"
+            },
+            {
+              "value": "afa",
+              "label": "Afastar os dedos uns dos outros"
+            },
+            {
+              "value": "omb",
+              "label": "Levantar o braço de lado"
+            },
+            {
+              "value": "cot",
+              "label": "Dobrar o cotovelo"
+            }
+          ],
+          "answer": "afa"
+        }
+      ],
+      "reasoningSteps": [
+        "O nervo passa atrás da saliência interna do cotovelo, quase sob a pele.",
+        "O dedo mínimo indica o território do nervo ulnar.",
+        "O ulnar comanda os músculos que afastam os dedos."
+      ],
+      "hints": [
+        "Que dedo formigou?",
+        "Esse nervo passa raso, atrás da saliência interna do cotovelo.",
+        "Ele vem da parte mais baixa da rede.",
+        "É o nervo ulnar, o ramo mais baixo do esquema."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "pt": "med"
+          },
+          "kind": "discrimination",
+          "feedback": "Esse nervo cuida do polegar ao dedo médio. Qual dedo formigou?"
+        },
+        {
+          "when": {
+            "pt": "rad"
+          },
+          "kind": "discrimination",
+          "feedback": "Esse nervo cuida do dorso da mão, do lado do polegar. O choque foi para onde?"
+        }
+      ],
+      "solution": "O **nervo ulnar** passa atrás da saliência interna do cotovelo e chega ao dedo mínimo. Ele comanda a maioria dos músculos pequenos da mão, inclusive os que **afastam os dedos**.",
+      "evidence": []
+    },
+    {
+      "id": "nervo-r2",
+      "targets": [
+        "nervos"
+      ],
+      "mode": "recall",
+      "difficulty": 1,
+      "cueClass": "nomear ramo marcado",
+      "statement": "O ramo marcado recebe fibras de duas partes da rede, uma de cima e outra de baixo. No punho, ele passa por um canal estreito.",
+      "figure": {
+        "id": "plexo",
+        "marker": {
+          "x": 88.0,
+          "y": 31.2
+        }
+      },
+      "fields": [
+        {
+          "id": "nome",
+          "label": "Qual é o nome do nervo?",
+          "type": "text",
+          "accepted": [
+            "nervo mediano",
+            "mediano",
+            "n. mediano",
+            "n mediano"
+          ]
+        }
+      ],
+      "reasoningSteps": [
+        "Duas linhas se juntam para formar esse ramo.",
+        "O nervo que passa pelo túnel do carpo é o mediano."
+      ],
+      "hints": [
+        "Siga as duas linhas que chegam ao ramo.",
+        "Ele chega à palma da mão passando pelo meio do punho.",
+        "A compressão nesse canal causa formigamento no polegar, indicador e dedo médio.",
+        "O nome lembra a posição dele no antebraço: no meio."
+      ],
+      "mistakes": [],
+      "solution": "É o **nervo mediano**. Ele se forma pela união de fibras dos fascículos lateral e medial e passa pelo túnel do carpo.",
+      "evidence": []
+    },
+    {
+      "id": "nervo-d1",
+      "targets": [
+        "nervos"
+      ],
+      "mode": "discrimination",
+      "difficulty": 2,
+      "cueClass": "duas mãos fracas",
+      "statement": "**A.** Não consegue levantar o punho nem esticar os dedos na base: a mão fica caída. A pele do dorso, perto do polegar, está dormente.\n\n**B.** Não consegue encostar o polegar na ponta do dedo mínimo. A ponta do indicador está dormente.",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "A",
+          "label": "A: toque no nervo afetado",
+          "type": "point",
+          "points": [
+            {
+              "value": "mc",
+              "label": "Nervo musculocutâneo",
+              "x": 88.0,
+              "y": 12.5
+            },
+            {
+              "value": "med",
+              "label": "Nervo mediano",
+              "x": 88.0,
+              "y": 31.2
+            },
+            {
+              "value": "ax",
+              "label": "Nervo axilar",
+              "x": 88.0,
+              "y": 51.2
+            },
+            {
+              "value": "rad",
+              "label": "Nervo radial",
+              "x": 88.0,
+              "y": 68.8
+            },
+            {
+              "value": "uln",
+              "label": "Nervo ulnar",
+              "x": 88.0,
+              "y": 86.2
+            }
+          ],
+          "answer": "rad"
+        },
+        {
+          "id": "B",
+          "label": "B: qual nervo foi afetado?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "uln",
+              "label": "Ulnar"
+            },
+            {
+              "value": "rad",
+              "label": "Radial"
+            },
+            {
+              "value": "med",
+              "label": "Mediano"
+            },
+            {
+              "value": "ax",
+              "label": "Axilar"
+            }
+          ],
+          "answer": "med"
+        }
+      ],
+      "reasoningSteps": [
+        "A perdeu a extensão do punho, função do radial.",
+        "B perdeu a oposição do polegar, função do mediano.",
+        "A área dormente confirma cada um."
+      ],
+      "hints": [
+        "Compare o movimento perdido: levantar o punho ou levar o polegar à palma.",
+        "A área da pele ajuda: dorso em um, ponta do indicador no outro.",
+        "Um nervo cuida da parte de trás do braço; o outro, da frente do antebraço.",
+        "Os candidatos principais são o radial e o mediano."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "A": "med"
+          },
+          "kind": "discrimination",
+          "feedback": "Esse nervo dobra o punho. A perdeu dobrar ou levantar?"
+        },
+        {
+          "when": {
+            "B": "uln"
+          },
+          "kind": "discrimination",
+          "feedback": "O ulnar sente o dedo mínimo. Qual ponta está dormente em B?"
+        },
+        {
+          "when": {
+            "B": "rad"
+          },
+          "kind": "discrimination",
+          "feedback": "O punho de B está caído?"
+        }
+      ],
+      "solution": "Em A, a mão caída e a dormência no dorso indicam o **nervo radial**. Em B, a perda da oposição do polegar e a dormência na ponta do indicador indicam o **mediano**.",
+      "evidence": []
+    },
+    {
+      "id": "caso-nervo-1",
+      "targets": [
+        "nervos"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "caso: fratura do braço",
+      "statement": "**Homem, 32 anos,** caiu de bicicleta e quebrou o osso do braço no terço médio.\n\n**Exame:** não consegue levantar o punho nem esticar os dedos na base. A pele do dorso da mão, entre o polegar e o indicador, está dormente. Ele **ainda estica o cotovelo com força**. O pulso na artéria do punho é normal.",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "nv",
+          "label": "Toque no nervo lesado",
+          "type": "point",
+          "points": [
+            {
+              "value": "mc",
+              "label": "Nervo musculocutâneo",
+              "x": 88.0,
+              "y": 12.5
+            },
+            {
+              "value": "med",
+              "label": "Nervo mediano",
+              "x": 88.0,
+              "y": 31.2
+            },
+            {
+              "value": "ax",
+              "label": "Nervo axilar",
+              "x": 88.0,
+              "y": 51.2
+            },
+            {
+              "value": "rad",
+              "label": "Nervo radial",
+              "x": 88.0,
+              "y": 68.8
+            },
+            {
+              "value": "uln",
+              "label": "Nervo ulnar",
+              "x": 88.0,
+              "y": 86.2
+            }
+          ],
+          "answer": "rad"
+        },
+        {
+          "id": "loc",
+          "label": "Onde esse nervo está em risco nessa fratura?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "car",
+              "label": "No canal estreito do punho"
+            },
+            {
+              "value": "sul",
+              "label": "Encostado na parte de trás do osso do braço"
+            },
+            {
+              "value": "axi",
+              "label": "Dentro da axila"
+            },
+            {
+              "value": "epi",
+              "label": "Atrás da saliência interna do cotovelo"
+            }
+          ],
+          "answer": "sul"
+        },
+        {
+          "id": "tri",
+          "label": "Por que ele ainda estica o cotovelo?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "out",
+              "label": "Outro nervo comanda sozinho o tríceps"
+            },
+            {
+              "value": "ram",
+              "label": "Os ramos para o tríceps saem, em sua maioria, antes do ponto da fratura"
+            },
+            {
+              "value": "bic",
+              "label": "O bíceps estica o cotovelo"
+            },
+            {
+              "value": "art",
+              "label": "O fluxo de sangue foi mantido"
+            }
+          ],
+          "answer": "ram"
+        },
+        {
+          "id": "ax",
+          "label": "Se a lesão fosse na axila, o que mudaria?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "cot",
+              "label": "Também haveria fraqueza para esticar o cotovelo"
+            },
+            {
+              "value": "min",
+              "label": "O dedo mínimo ficaria dormente"
+            },
+            {
+              "value": "nada",
+              "label": "Nada: o quadro seria igual"
+            },
+            {
+              "value": "pol",
+              "label": "Ele perderia só a oposição do polegar"
+            }
+          ],
+          "answer": "cot"
+        }
+      ],
+      "reasoningSteps": [
+        "Mão caída e dormência no dorso indicam o radial.",
+        "O radial contorna a parte de trás do osso do braço no terço médio.",
+        "Os ramos do tríceps saem antes, por isso o cotovelo foi poupado.",
+        "Quanto mais alta a lesão, mais funções se perdem."
+      ],
+      "hints": [
+        "Qual movimento foi perdido, e qual, também de esticar, foi mantido?",
+        "Um nervo vai deixando ramos pelo caminho. A lesão só afeta o que vem depois dela.",
+        "Pense no nervo que comanda os músculos da parte de trás do braço e do antebraço.",
+        "É o nervo radial. Agora localize a lesão: antes ou depois dos ramos do tríceps?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "nv": "med"
+          },
+          "kind": "discrimination",
+          "feedback": "Esse nervo dobra o punho e sente a palma. O que ele perdeu?"
+        },
+        {
+          "when": {
+            "nv": "uln"
+          },
+          "kind": "discrimination",
+          "feedback": "A dormência está do lado do polegar ou do dedo mínimo?"
+        },
+        {
+          "when": {
+            "tri": "out"
+          },
+          "kind": "structural",
+          "feedback": "O tríceps e os músculos que levantam o punho recebem o mesmo nervo. O que mais pode explicar?"
+        },
+        {
+          "when": {
+            "ax": "nada"
+          },
+          "kind": "execution",
+          "feedback": "Na axila, os ramos do tríceps já teriam saído?"
+        }
+      ],
+      "solution": "É uma lesão do **nervo radial**, que passa encostado na parte de trás do osso do braço. A maioria dos ramos do tríceps sai **antes** desse ponto, então o cotovelo ainda estica. Na axila, a lesão também enfraqueceria o tríceps. O nível da lesão se descobre pelo que foi **poupado**.",
+      "evidence": []
+    },
+    {
+      "id": "caso-nervo-2",
+      "targets": [
+        "plexo",
+        "nervos"
+      ],
+      "mode": "composition",
+      "difficulty": 3,
+      "cueClass": "caso: recém-nascido",
+      "statement": "**Recém-nascido, 4,3 kg.** No parto, um ombro ficou preso, e a cabeça foi puxada para o lado oposto.\n\n**Exame:** um dos braços fica junto ao corpo, virado para dentro, com o cotovelo esticado. Ele não levanta esse braço nem dobra o cotovelo. **Segura com força** o dedo do examinador com essa mão. Não há fratura.",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "les",
+          "label": "Toque na parte lesada",
+          "type": "point",
+          "points": [
+            {
+              "value": "ts",
+              "label": "Tronco superior",
+              "x": 33.0,
+              "y": 20.0
+            },
+            {
+              "value": "ti",
+              "label": "Tronco inferior",
+              "x": 33.0,
+              "y": 72.5
+            },
+            {
+              "value": "ax",
+              "label": "Nervo axilar",
+              "x": 88.0,
+              "y": 51.2
+            },
+            {
+              "value": "rad",
+              "label": "Nervo radial",
+              "x": 88.0,
+              "y": 68.8
+            },
+            {
+              "value": "uln",
+              "label": "Nervo ulnar",
+              "x": 88.0,
+              "y": 86.2
+            }
+          ],
+          "answer": "ts"
+        },
+        {
+          "id": "raiz",
+          "label": "Quais raízes foram esticadas?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "c8",
+              "label": "C8 e T1"
+            },
+            {
+              "value": "c5",
+              "label": "C5 e C6"
+            },
+            {
+              "value": "c7",
+              "label": "Só C7"
+            },
+            {
+              "value": "td",
+              "label": "Todas, de C5 a T1"
+            }
+          ],
+          "answer": "c5"
+        },
+        {
+          "id": "mao",
+          "label": "Por que a mão ainda segura com força?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "refl",
+              "label": "A força da mão não depende de nervos no recém-nascido"
+            },
+            {
+              "value": "baixo",
+              "label": "A força da mão depende sobretudo das raízes mais baixas"
+            },
+            {
+              "value": "mc",
+              "label": "O nervo musculocutâneo fecha a mão"
+            },
+            {
+              "value": "ax",
+              "label": "O nervo axilar foi poupado"
+            }
+          ],
+          "answer": "baixo"
+        },
+        {
+          "id": "bic",
+          "label": "Reflexo do bíceps nesse braço, em relação ao outro",
+          "type": "direction",
+          "answer": "down"
+        }
+      ],
+      "reasoningSteps": [
+        "Afastar a cabeça do ombro estica a parte alta da rede.",
+        "Ombro e flexão do cotovelo dependem de C5 e C6.",
+        "Dois nervos terminais falham juntos, o que aponta para uma lesão antes deles.",
+        "A mão depende sobretudo de C8 e T1, que foram poupadas."
+      ],
+      "hints": [
+        "Liste o que falha e o que funciona, do ombro à mão.",
+        "Um só ramo terminal não explica o ombro e o cotovelo ao mesmo tempo.",
+        "Procure um ponto comum, mais perto da coluna.",
+        "As raízes altas cuidam do ombro e do cotovelo.",
+        "C5 e C6 se unem em um tronco. O reflexo do bíceps usa essas raízes."
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "les": "ax"
+          },
+          "kind": "discrimination",
+          "feedback": "Esse nervo explica o ombro. Explica também não dobrar o cotovelo?"
+        },
+        {
+          "when": {
+            "les": "ti"
+          },
+          "kind": "discrimination",
+          "feedback": "Uma lesão ali afetaria a mão. Como está a mão dele?"
+        },
+        {
+          "when": {
+            "bic": "same"
+          },
+          "kind": "execution",
+          "feedback": "O bíceps recebe quais raízes?"
+        }
+      ],
+      "solution": "Afastar a cabeça do ombro estica **C5 e C6**, que formam o **tronco superior**. Falham o ombro, a flexão do cotovelo e o reflexo do bíceps. A mão é poupada porque depende sobretudo de C8 e T1. É a chamada paralisia de Erb.",
+      "evidence": []
+    },
+    {
+      "id": "caso-nervo-3",
+      "targets": [
+        "nervos"
+      ],
+      "mode": "discrimination",
+      "difficulty": 3,
+      "cueClass": "caso: ombro fora do lugar",
+      "statement": "**Mulher, 70 anos,** caiu e deslocou o ombro para a frente. O ombro já foi recolocado, e a dor melhorou.\n\n**Exame:** consegue **começar** a afastar o braço do corpo, mas não passa dos primeiros graus. Há uma área dormente na parte de fora do ombro. O cotovelo, o punho e a mão estão normais.",
+      "figure": {
+        "id": "plexo"
+      },
+      "fields": [
+        {
+          "id": "nv",
+          "label": "Toque no nervo lesado",
+          "type": "point",
+          "points": [
+            {
+              "value": "ts",
+              "label": "Tronco superior",
+              "x": 33.0,
+              "y": 20.0
+            },
+            {
+              "value": "mc",
+              "label": "Nervo musculocutâneo",
+              "x": 88.0,
+              "y": 12.5
+            },
+            {
+              "value": "med",
+              "label": "Nervo mediano",
+              "x": 88.0,
+              "y": 31.2
+            },
+            {
+              "value": "ax",
+              "label": "Nervo axilar",
+              "x": 88.0,
+              "y": 51.2
+            },
+            {
+              "value": "rad",
+              "label": "Nervo radial",
+              "x": 88.0,
+              "y": 68.8
+            }
+          ],
+          "answer": "ax"
+        },
+        {
+          "id": "mus",
+          "label": "Qual músculo perdeu a força?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "sup",
+              "label": "Supraespinal"
+            },
+            {
+              "value": "del",
+              "label": "Deltoide"
+            },
+            {
+              "value": "bic",
+              "label": "Bíceps"
+            },
+            {
+              "value": "pei",
+              "label": "Peitoral maior"
+            }
+          ],
+          "answer": "del"
+        },
+        {
+          "id": "ini",
+          "label": "Por que ela ainda começa o movimento?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "tri",
+              "label": "O tríceps inicia o movimento"
+            },
+            {
+              "value": "sup",
+              "label": "O supraespinal ajuda no início e recebe outro nervo"
+            },
+            {
+              "value": "gra",
+              "label": "A gravidade afasta o braço"
+            },
+            {
+              "value": "par",
+              "label": "O nervo lesado comanda só a pele"
+            }
+          ],
+          "answer": "sup"
+        },
+        {
+          "id": "cir",
+          "label": "Qual outra lesão põe esse mesmo nervo em risco?",
+          "type": "choice",
+          "options": [
+            {
+              "value": "punho",
+              "label": "Fratura do punho"
+            },
+            {
+              "value": "colo",
+              "label": "Fratura logo abaixo da cabeça do osso do braço"
+            },
+            {
+              "value": "cot",
+              "label": "Pancada atrás da saliência interna do cotovelo"
+            },
+            {
+              "value": "cla",
+              "label": "Corte na palma da mão"
+            }
+          ],
+          "answer": "colo"
+        }
+      ],
+      "reasoningSteps": [
+        "A dormência na parte de fora do ombro é território do axilar.",
+        "O axilar comanda o deltoide, principal músculo que afasta o braço.",
+        "O supraespinal ajuda a iniciar o movimento e recebe o nervo supraescapular.",
+        "O axilar contorna o osso logo abaixo da cabeça do úmero."
+      ],
+      "hints": [
+        "O que está normal exclui várias partes da rede.",
+        "O movimento começa, mas não continua: dois músculos participam.",
+        "Procure o nervo que cuida só da região do ombro.",
+        "É o nervo axilar, que comanda o deltoide.",
+        "Para a última pergunta: por onde esse nervo contorna o osso?"
+      ],
+      "mistakes": [
+        {
+          "when": {
+            "nv": "ts"
+          },
+          "kind": "discrimination",
+          "feedback": "Uma lesão ali afetaria também o cotovelo. Como ele está?"
+        },
+        {
+          "when": {
+            "mus": "sup"
+          },
+          "kind": "discrimination",
+          "feedback": "Se esse músculo tivesse falhado, qual parte do movimento seria mais difícil?"
+        },
+        {
+          "when": {
+            "ini": "par"
+          },
+          "kind": "structural",
+          "feedback": "Se fosse só a pele, ela levantaria o braço normalmente?"
+        }
+      ],
+      "solution": "É uma lesão do **nervo axilar**, que contorna o osso logo abaixo da cabeça do úmero e comanda o **deltoide**. O **supraespinal**, que recebe outro nervo, ainda ajuda no começo do movimento. Uma fratura do **colo cirúrgico** do úmero ameaça o mesmo nervo.",
+      "evidence": []
+    }
+  ],
+  "figures": [
+    {
+      "id": "coracao",
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNDQwIiB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQ0MCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjQ0MCIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2UtbGluZWNhcD0iYnV0dCI+CjxnIGlkPSJhcGQiPjxwYXRoIGQ9Ik0yMjUgMTI4IEMxOTAgMTA4IDEyMCAxMTIgMjIgMTEyIiBzdHJva2U9IiMzMzQ3NWIiIHN0cm9rZS13aWR0aD0iMjgiLz48cGF0aCBkPSJNMjI1IDEyOCBDMTkwIDEwOCAxMjAgMTEyIDIyIDExMiIgc3Ryb2tlPSIjZGZlNmVlIiBzdHJva2Utd2lkdGg9IjIyIi8+PC9nPgo8ZyBpZD0idmNzIj48cGF0aCBkPSJNODIgNDAgVjE3MCIgc3Ryb2tlPSIjMzM0NzViIiBzdHJva2Utd2lkdGg9IjMyIi8+PHBhdGggZD0iTTgyIDQwIFYxNzAiIHN0cm9rZT0iI2RmZTZlZSIgc3Ryb2tlLXdpZHRoPSIyNiIvPjwvZz4KPGcgaWQ9InZjaSI+PHBhdGggZD0iTTYyIDIzNSBWNDI1IiBzdHJva2U9IiMzMzQ3NWIiIHN0cm9rZS13aWR0aD0iMzIiLz48cGF0aCBkPSJNNjIgMjM1IFY0MjUiIHN0cm9rZT0iI2RmZTZlZSIgc3Ryb2tlLXdpZHRoPSIyNiIvPjwvZz4KPGcgaWQ9InZwIj48cGF0aCBkPSJNMzQ1IDE4MiBIMzk1IE0zNDUgMjE4IEgzOTUiIHN0cm9rZT0iIzMzNDc1YiIgc3Ryb2tlLXdpZHRoPSIyMiIvPjxwYXRoIGQ9Ik0zNDUgMTgyIEgzOTUgTTM0NSAyMTggSDM5NSIgc3Ryb2tlPSIjZGZlNmVlIiBzdHJva2Utd2lkdGg9IjE2Ii8+PC9nPgo8ZyBpZD0iYW8iPjxwYXRoIGQ9Ik0yMjQgMjcyIEMyMjQgMjE1IDE2OCAyMDUgMTY4IDEzMCBDMTY4IDMyIDMwMiAyOCAzMDIgMTAwIFYxNjAiIHN0cm9rZT0iIzMzNDc1YiIgc3Ryb2tlLXdpZHRoPSIzNiIvPjxwYXRoIGQ9Ik0yMjQgMjcyIEMyMjQgMjE1IDE2OCAyMDUgMTY4IDEzMCBDMTY4IDMyIDMwMiAyOCAzMDIgMTAwIFYxNjAiIHN0cm9rZT0iI2RmZTZlZSIgc3Ryb2tlLXdpZHRoPSIzMCIvPjwvZz4KPC9nPgo8ZyBzdHJva2U9IiMzMzQ3NWIiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0iI2Y2ZTNkZSI+CjxyZWN0IHg9IjM2IiB5PSIxNTAiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTAwIiByeD0iMjYiLz48cmVjdCB4PSIyNTIiIHk9IjE1MCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxMDAiIHJ4PSIyNiIvPgo8L2c+CjxwYXRoIGQ9Ik0xMDAgMjYyIEgxOTYgVjM3MiBRMTk2IDM5MiAxNzggMzg2IFExMTIgMzYwIDEwMCAzMDAgWiIgZmlsbD0iI2Y2ZTNkZSIgc3Ryb2tlPSIjMzM0NzViIiBzdHJva2Utd2lkdGg9IjciLz4KPHBhdGggZD0iTTIxNiAyNjggSDMzOCBRMzQ2IDM1MCAyNjIgNDA0IFEyMTYgNDA4IDIxNiAzNzIgWiIgZmlsbD0iI2Y2ZTNkZSIgc3Ryb2tlPSIjMzM0NzViIiBzdHJva2Utd2lkdGg9IjE4IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+CjxnIGZpbGw9Im5vbmUiPjxwYXRoIGQ9Ik0xNzYgMjg1IEMxNzYgMjE1IDIyNiAyMTAgMjI2IDEyOCIgc3Ryb2tlPSIjMzM0NzViIiBzdHJva2Utd2lkdGg9IjM2Ii8+PHBhdGggZD0iTTIyNiAxMzQgQzI1MCAxMTIgMzAwIDEyMiAzNzIgMTIyIiBzdHJva2U9IiMzMzQ3NWIiIHN0cm9rZS13aWR0aD0iMjgiLz48cGF0aCBkPSJNMTc2IDI4OCBDMTc2IDIxNSAyMjYgMjEwIDIyNiAxMjQiIHN0cm9rZT0iI2RmZTZlZSIgc3Ryb2tlLXdpZHRoPSIzMCIvPjxwYXRoIGQ9Ik0yMjYgMTM0IEMyNTAgMTEyIDMwMCAxMjIgMzc1IDEyMiIgc3Ryb2tlPSIjZGZlNmVlIiBzdHJva2Utd2lkdGg9IjIyIi8+PC9nPgo8cmVjdCB4PSIyMDgiIHk9IjI2MiIgd2lkdGg9IjMyIiBoZWlnaHQ9IjIwIiBmaWxsPSIjZGZlNmVlIi8+CjxnIGZpbGw9IiNmNmUzZGUiPjxyZWN0IHg9IjEwOCIgeT0iMjQ0IiB3aWR0aD0iMzQiIGhlaWdodD0iMjYiLz48cmVjdCB4PSIyNzIiIHk9IjI0NCIgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2Ii8+PC9nPgo8ZyBzdHJva2U9IiMzMzQ3NWIiIHN0cm9rZS13aWR0aD0iNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNMTA4IDI1NCBMMTIyIDI2OCBNMTQyIDI1NCBMMTI4IDI2OCBNMjcyIDI1NiBMMjg3IDI3NCBNMzA4IDI1NiBMMjkzIDI3NCBNMTYzIDI2OCBMMTc0IDI3OCBNMTg5IDI2OCBMMTc4IDI3OCBNMjExIDI2MiBMMjIyIDI3MiBNMjM3IDI2MiBMMjI2IDI3MiIvPjwvZz4KPGcgZmlsbD0iIzMzNDc1YiIgZm9udC1zaXplPSIxNSI+PHRleHQgeD0iOCIgeT0iMjIiPkxhZG8gZGlyZWl0byBkbyBwYWNpZW50ZTwvdGV4dD48dGV4dCB4PSIzOTIiIHk9IjIyIiB0ZXh0LWFuY2hvcj0iZW5kIj5MYWRvIGVzcXVlcmRvPC90ZXh0PjwvZz4KPC9zdmc+",
+      "width": 400,
+      "height": 440,
+      "alt": "Esquema do coração visto de frente, com quatro câmaras e os grandes vasos, sem nomes.",
+      "credit": "Esquema próprio do projeto, simplificado e fora de escala."
+    },
+    {
+      "id": "plexo",
+      "src": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MDAgNDAwIiB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgZm9udC1mYW1pbHk9InNhbnMtc2VyaWYiPgo8cmVjdCB3aWR0aD0iNTAwIiBoZWlnaHQ9IjQwMCIgZmlsbD0iI2ZmZiIvPgo8ZyBmaWxsPSJub25lIiBzdHJva2U9IiMzMzQ3NWIiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIj4KPHBhdGggZD0iTTUwIDUwIEwxMjUgODAgTTUwIDExMCBMMTI1IDgwIEgyMDUgTTUwIDE4MCBIMjA1IE01MCAyNTAgTDEyNSAyOTAgTTUwIDMzMCBMMTI1IDI5MCBIMjA1Ii8+CjxwYXRoIGQ9Ik0yMDUgODAgTDI4NSA4MCBNMjA1IDE4MCBMMjg1IDgwIE0yMDUgMjkwIEgyODUiLz4KPHBhdGggZD0iTTIwNSA4MCBMMjg1IDE5MCBNMjA1IDE4MCBMMjg1IDE5MCBNMjA1IDI5MCBMMjg1IDE5MCIgc3Ryb2tlPSIjOGE5YmFiIi8+CjxwYXRoIGQ9Ik0yODUgMTkwIEgzMzAgTDM4NSAyMDUgSDQ1MCBNMzMwIDE5MCBMMzg1IDI3NSBINDUwIiBzdHJva2U9IiM4YTliYWIiLz4KPHBhdGggZD0iTTI4NSA4MCBIMzIwIEwzNjUgNTAgSDQ1MCBNMzIwIDgwIEwzODUgMTI1IEg0NTAgTTI4NSAyOTAgSDMyMCBMMzc1IDM0NSBINDUwIi8+CjxwYXRoIGQ9Ik0zMzggMjQ0IEwzNjYgMTczIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMTkiIHN0cm9rZS1saW5lY2FwPSJidXR0Ii8+PHBhdGggZD0iTTMyMCAyOTAgTDM4NSAxMjUgSDQ1MCIvPgo8L2c+CjxnIGZpbGw9IiMzMzQ3NWIiIGZvbnQtc2l6ZT0iMTciIGZvbnQtd2VpZ2h0PSJib2xkIj48dGV4dCB4PSIxMiIgeT0iNTYiPkM1PC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSIxMTYiPkM2PC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSIxODYiPkM3PC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSIyNTYiPkM4PC90ZXh0Pjx0ZXh0IHg9IjEyIiB5PSIzMzYiPlQxPC90ZXh0PjwvZz4KPGcgZmlsbD0iIzMzNDc1YiIgZm9udC1zaXplPSIxNCI+PHRleHQgeD0iMTQiIHk9IjM4NSI+TWVkdWxhPC90ZXh0Pjx0ZXh0IHg9IjQ4OCIgeT0iMzg1IiB0ZXh0LWFuY2hvcj0iZW5kIj5CcmHDp28gZSBtw6NvPC90ZXh0PjwvZz4KPC9zdmc+",
+      "width": 500,
+      "height": 400,
+      "alt": "Esquema de uma rede de nervos que nasce das raízes C5, C6, C7, C8 e T1 e termina em cinco ramos, sem nomes.",
+      "credit": "Esquema próprio do projeto, simplificado e fora de escala."
     }
   ]
 }

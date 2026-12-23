@@ -82,10 +82,11 @@ export function App() {
     }
     dataRef.current = next;
     setData(next);
-    const snapshot = structuredClone(next);
+    // State updates are immutable; preserve pack references to avoid copying images per keystroke.
+    const snapshot = next;
     queue.current = queue.current.then(async () => {
       if (!dbRef.current) throw new Error('Banco indisponível.');
-      await saveData(dbRef.current, snapshot);
+      await saveData(dbRef.current, snapshot, true);
       setStorageError('');
     }).catch(e => setStorageError(`Não foi possível salvar neste aparelho: ${String(e)}. Mantenha o app aberto e exporte um backup.`));
   };

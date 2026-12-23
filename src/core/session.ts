@@ -1,6 +1,6 @@
 import { answerFingerprint, answerText, correctAnswer, grade, isAnswered, isOverconfident, outcomeFor } from './answers';
 import { selectNext } from './select';
-import { propositionKey, type AppData, type Attempt, type Draft, type Exercise, type Session } from './types';
+import { propositionKey, type AppData, type Attempt, type Draft, type Exercise, type Pack, type Session } from './types';
 export const newSession = (id: string, data: AppData): Session => ({
   id,
   length: data.settings.sessionLength,
@@ -85,7 +85,8 @@ export function concludeAttempt(id: string, s: Session, e: Exercise, now: number
     reasoning: d.reasoning
   };
 }
-export function conversationText(e: Exercise, d: Draft): string {
+export function conversationText(e: Exercise, d: Draft, pack?: Pack): string {
   const list = (value: (f: Exercise['fields'][number]) => string) => e.fields.map(f => `- ${f.label}: ${value(f)}`).join('\n');
-  return `Ajude-me a encontrar a primeira falha no meu raciocínio fazendo perguntas, uma de cada vez.\n\nEnunciado: ${e.statement}\n\nMeu raciocínio: ${d.reasoning || '(não escrevi)'}\n\nMinha primeira resposta:\n${d.firstAnswer ? list(f => answerText(f, d.firstAnswer![f.id])) : '(não respondi)'}\n\nRespostas corretas:\n${list(correctAnswer)}\n\nResolução: ${e.solution}`;
+  const figure = pack?.figures?.find(f => f.id === e.figure?.id);
+  return `Ajude-me a encontrar a primeira falha no meu raciocínio fazendo perguntas, uma de cada vez.\n\nEnunciado: ${e.statement}${figure ? `\n(o exercício tem uma figura: ${figure.alt})` : ''}\n\nMeu raciocínio: ${d.reasoning || '(não escrevi)'}\n\nMinha primeira resposta:\n${d.firstAnswer ? list(f => answerText(f, d.firstAnswer![f.id])) : '(não respondi)'}\n\nRespostas corretas:\n${list(correctAnswer)}\n\nResolução: ${e.solution}`;
 }
